@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 — Week 2: Statistical Analysis & Error Characterization</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 2 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Statistical Analysis &amp; Error Characterization</h1>
+    <p class="lead">Applying statistical methods to experimental data: quantifying error types, computing descriptive statistics, and comparing sensors using hypothesis testing.</p>
+  </div>
+</section>
+
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Distinguish systematic (bias) error from random (precision) error and identify sources of each.</li>
+    <li>Compute mean, variance, standard deviation, and coefficient of variation from raw data.</li>
+    <li>Apply the normal (Gaussian) distribution and Student's t-distribution to measurement data.</li>
+    <li>Construct confidence intervals for population means using small samples.</li>
+    <li>Perform a two-sample t-test to compare the calibrations of two sensors and interpret the result.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Types of Error</h2>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Systematic (Bias) Error</h4>
+      <p>Consistent, repeatable error that shifts all readings in the same direction. Cannot be reduced by averaging. Causes: poor calibration, zero offset, EMI, loading effects. Corrected by calibration.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Random (Precision) Error</h4>
+      <p>Unpredictable scatter about the mean. Can be reduced by averaging more readings. Causes: electrical noise, turbulence, vibration, operator variability. Quantified by standard deviation.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Drift</h4>
+      <p>A slow systematic change in sensor output over time, often temperature-related. Cannot be reduced by averaging &mdash; requires recalibration or temperature compensation.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Repeatability Error</h4>
+      <p>The inability to return the same output for the same input under identical conditions applied consecutively. A subset of precision error measured under controlled, short-interval conditions.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Descriptive Statistics</h2>
+  <p>For a dataset of N measurements x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>N</sub>:</p>
+  <div class="equation-box">
+    <div class="eq-label">Key Formulas</div>
+    <code>Sample Mean:       x&#772; = (1/N) &sum; x_i
+
+Sample Variance:   s&#178; = (1/(N-1)) &sum;(x_i - x&#772;)&#178;
+
+Std Deviation:     s = &radic;s&#178;
+
+Coeff of Variation: CV = (s / x&#772;) &times; 100%     (dimensionless precision measure)</code>
+  </div>
+  <div class="callout callout-info">
+    <strong>Why N-1 (not N)?</strong>
+    Dividing by N-1 rather than N gives the <em>unbiased</em> estimator of the population variance. When computing the mean from the same dataset, one degree of freedom is lost. This is the Bessel correction.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Probability Distributions</h2>
+  <h3>Normal (Gaussian) Distribution</h3>
+  <p>Random measurement errors are well-approximated by the normal distribution when many independent noise sources are present (Central Limit Theorem). Key intervals:</p>
+  <ul>
+    <li>x&#772; &plusmn; 1s contains approximately 68.3% of observations</li>
+    <li>x&#772; &plusmn; 2s contains approximately 95.4% of observations</li>
+    <li>x&#772; &plusmn; 3s contains approximately 99.7% of observations</li>
+  </ul>
+
+  <h3>Student's t-Distribution</h3>
+  <p>When the population standard deviation is unknown and the sample is small (N &lt; 30), the t-distribution must be used instead of the standard normal. It has heavier tails, reflecting greater uncertainty from the small sample. The t-distribution approaches the normal distribution as N increases.</p>
+  <p>The t-value depends on both the confidence level and the degrees of freedom (df = N &minus; 1). Critical values are found in t-tables or computed via software.</p>
+
+  <h3>Confidence Intervals for the Mean</h3>
+  <div class="equation-box">
+    <div class="eq-label">Confidence Interval</div>
+    <code>CI: x&#772; &plusmn; t_(&#945;/2, N-1) &middot; (s / &radic;N)
+
+where t_(&#945;/2, N-1) is the two-tailed critical t-value
+for confidence level (1-&#945;) and df = N-1.</code>
+  </div>
+  <p>A 95% confidence interval means: if this experiment were repeated many times and a CI computed each time, approximately 95% of those intervals would contain the true population mean.</p>
+</div>
+
+<div class="content-section">
+  <h2>4. Two-Sample t-Test for Sensor Comparison</h2>
+  <p>To determine if two sensors have statistically different mean outputs for the same measurand, use the two-sample (Welch's) t-test.</p>
+  <div class="equation-box">
+    <div class="eq-label">Two-Sample t-Statistic</div>
+    <code>t = (x&#772;_1 - x&#772;_2) / &radic;(s_1&#178;/N_1 + s_2&#178;/N_2)
+
+Degrees of freedom (Welch): complex formula
+Simplified: df &asymp; min(N_1, N_2) - 1  (conservative)
+
+Decision: Reject H_0 (no difference) if |t| > t_critical</code>
+  </div>
+  <p>The null hypothesis H<sub>0</sub> is that the two sensors measure the same mean value. Rejecting H<sub>0</sub> at the 5% significance level means there is a 95% probability the difference is real, not due to random chance.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Descriptive Statistics</strong>
+      A pressure sensor is tested 8 times at a reference pressure of 200 kPa. Readings (kPa): 198.5, 199.2, 197.8, 200.1, 199.5, 198.9, 200.3, 199.0. Compute the mean, sample standard deviation, and coefficient of variation.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Sum = 198.5+199.2+197.8+200.1+199.5+198.9+200.3+199.0 = 1593.3</p>
+      <p>Mean x&#772; = 1593.3 / 8 = 199.163 kPa</p>
+      <p>Deviations squared: 0.437, 0.001, 1.796, 0.876, 0.110, 0.069, 1.295, 0.027. Sum = 4.611</p>
+      <p>s&#178; = 4.611 / 7 = 0.659 &nbsp;&nbsp; s = &radic;0.659 = 0.811 kPa</p>
+      <p>CV = (0.811 / 199.163) &times; 100% = 0.407%</p>
+      <code class="answer">x&#772; = 199.16 kPa,  s = 0.81 kPa,  CV = 0.41%</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Confidence Interval</strong>
+      Using the data from Problem 1, construct a 95% confidence interval for the true mean pressure. (Use t<sub>0.025, 7</sub> = 2.365.)
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>CI = x&#772; &plusmn; t &middot; (s / &radic;N) = 199.163 &plusmn; 2.365 &middot; (0.811 / &radic;8)</p>
+      <p>= 199.163 &plusmn; 2.365 &middot; 0.2867 = 199.163 &plusmn; 0.678</p>
+      <code class="answer">95% CI: [198.49 kPa, 199.84 kPa]</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3 &mdash; Error Type Classification</strong>
+      A thermocouple reads consistently 3&deg;C below the true temperature in a warm lab. After the lab cools overnight, it reads correctly. Classify this error and recommend a correction strategy.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>This is a systematic (bias) error with a drift component linked to ambient temperature. The thermocouple's reference junction compensation circuit is likely affected by the elevated room temperature, introducing a consistent offset.</p>
+      <code class="answer">Systematic/drift error. Correction: cold-junction compensation, isothermal block, or recalibration at operating temperature.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

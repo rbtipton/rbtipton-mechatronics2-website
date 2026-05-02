@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Strain, Force &amp; Temperature Sensing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 7 &mdash; Module 2: Advanced Sensor Systems</div>
+    <h1>Strain, Force &amp; Temperature Sensing</h1>
+    <p class="lead">Complete signal chains for mechanical strain measurement and temperature sensing, from physical transduction through calibration and error analysis.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Calculate strain from bridge output voltage using gauge factor and bridge configuration.</li>
+    <li>Design a rosette strain gauge arrangement and compute principal strains.</li>
+    <li>Compute thermocouple output voltage and apply cold-junction compensation.</li>
+    <li>Apply the Callendar-Van Dusen equation for RTD resistance-temperature conversion.</li>
+    <li>Use the Steinhart-Hart equation to convert thermistor resistance to temperature.</li>
+    <li>Explain emissivity correction for radiation pyrometers.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Strain Gauges</h2>
+  <p>A foil strain gauge changes resistance proportionally to mechanical strain. The gauge factor G<sub>f</sub> relates fractional resistance change to strain.</p>
+  <div class="equation-box">
+    <div class="eq-label">Gauge Factor and Strain</div>
+    <code>G_f = (&Delta;R/R) / &epsilon;     (typical: G_f &asymp; 2.0 to 2.1 for metal foil)
+
+Solving for strain from bridge output (quarter-bridge):
+  &epsilon; = (4 &middot; V_out) / (V_ex &middot; G_f)    (linear approximation)</code>
+  </div>
+  <h3>Rosette Configurations</h3>
+  <p>To determine principal strains and their directions, three gauges at known angles must be used. The rectangular rosette (0&deg;/45&deg;/90&deg;) is most common. Given strains &epsilon;<sub>a</sub>, &epsilon;<sub>b</sub>, &epsilon;<sub>c</sub> at these angles:</p>
+  <div class="equation-box">
+    <div class="eq-label">Rectangular Rosette Principal Strains</div>
+    <code>&epsilon;_1,2 = (&epsilon;_a + &epsilon;_c)/2 &plusmn; (1/&radic;2) &middot; &radic;[(&epsilon;_a - &epsilon;_c)&sup2; + (2&epsilon;_b - &epsilon;_a - &epsilon;_c)&sup2;]
+
+tan(2&theta;) = (2&epsilon;_b - &epsilon;_a - &epsilon;_c) / (&epsilon;_a - &epsilon;_c)</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Thermocouple Theory</h2>
+  <p>The Seebeck effect: when two dissimilar metals form a junction at different temperatures, a voltage proportional to the temperature difference is generated. The Seebeck coefficient is specific to the metal pair.</p>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Type K (Chromel/Alumel)</h4><p>Most widely used. Range: &minus;200 to 1350&deg;C. Sensitivity: ~41 &micro;V/&deg;C. General purpose, good stability.</p></div>
+    <div class="concept-card"><h4>Type J (Iron/Constantan)</h4><p>Range: &minus;40 to 750&deg;C. Sensitivity: ~52 &micro;V/&deg;C. Lower max temperature, susceptible to oxidation above 550&deg;C.</p></div>
+    <div class="concept-card"><h4>Type T (Copper/Constantan)</h4><p>Range: &minus;200 to 350&deg;C. Best for cryogenic and low-temperature measurements. Good accuracy.</p></div>
+    <div class="concept-card"><h4>Type E (Chromel/Constantan)</h4><p>Highest Seebeck coefficient (~68 &micro;V/&deg;C). Best sensitivity. Non-magnetic.</p></div>
+  </div>
+  <div class="equation-box">
+    <div class="eq-label">Cold-Junction Compensation (CJC)</div>
+    <code>V_corrected = V_measured + V_CJC(T_ref)
+
+where V_CJC(T_ref) is the thermocouple voltage at the
+reference (ambient) temperature relative to 0&deg;C.
+
+T_junction = T_inverse(V_corrected)  (using NIST tables or polynomial)</code>
+  </div>
+  <div class="callout callout-warn">
+    <strong>Law of Intermediate Metals</strong>
+    Inserting any third metal into a thermocouple circuit does not affect the net EMF as long as both junctions with the third metal are at the same temperature. This is why copper extension wires can be used if the terminal block is isothermal.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. RTDs (Resistance Temperature Detectors)</h2>
+  <p>Platinum RTDs (Pt100, Pt1000) offer excellent accuracy and stability. Resistance increases linearly with temperature over a wide range.</p>
+  <div class="equation-box">
+    <div class="eq-label">Callendar-Van Dusen Equation</div>
+    <code>R(T) = R_0 [1 + A&middot;T + B&middot;T&sup2; + C&middot;T&sup3;(T-100)]
+
+For Pt100: R_0 = 100 &Omega; at 0&deg;C
+  A = 3.9083&times;10&sup-&#8323; &deg;C&sup-&#185;
+  B = &minus;5.775&times;10&sup-&#8311; &deg;C&sup-&#178;
+  C = &minus;4.183&times;10&sup-&#185;&sup2; &deg;C&sup-&#8308; (only below 0&deg;C; C=0 above 0&deg;C)
+
+4-wire connection eliminates lead resistance error.</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>4. Thermistors and the Steinhart-Hart Equation</h2>
+  <p>Thermistors are semiconductor devices with a large, nonlinear resistance-temperature relationship. NTC (negative temperature coefficient) types decrease resistance with increasing temperature. High sensitivity makes them excellent for narrow-range precision measurements.</p>
+  <div class="equation-box">
+    <div class="eq-label">Steinhart-Hart Equation</div>
+    <code>1/T = A + B&middot;ln(R) + C&middot;[ln(R)]&sup3;
+
+where T is in Kelvin, R in ohms
+A, B, C are empirically determined constants
+
+Simplified B-parameter equation:
+1/T = 1/T_0 + (1/B)&middot;ln(R/R_0)</code>
+  </div>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Thermocouple CJC</strong>
+      A Type K thermocouple reads 18.516 mV at its terminals. The reference junction (cold junction) is at 25&deg;C, which corresponds to 1.000 mV for Type K relative to 0&deg;C. What is the actual temperature at the measurement junction? (Use Type K Seebeck &asymp; 41 &micro;V/&deg;C as linear approximation for this problem.)
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>V_corrected = V_measured + V_CJC = 18.516 + 1.000 = 19.516 mV</p>
+      <p>T &asymp; 19.516 mV / 0.041 mV/&deg;C &asymp; 476&deg;C (using linear approximation; precise answer requires NIST tables)</p>
+      <code class="answer">T_junction &asymp; 476&deg;C</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; RTD</strong>
+      A Pt100 RTD reads 138.50 &Omega; at an unknown temperature. Using the simplified linear approximation R(T) &asymp; 100(1 + 0.00385&middot;T), find the temperature.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>138.50 = 100(1 + 0.00385&middot;T) &rarr; 1.3850 = 1 + 0.00385&middot;T &rarr; 0.3850 = 0.00385&middot;T</p>
+      <p>T = 0.3850 / 0.00385 = 100.0&deg;C</p>
+      <code class="answer">T = 100.0&deg;C</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

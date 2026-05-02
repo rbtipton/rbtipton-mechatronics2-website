@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Frequency Domain Analysis &amp; Curve Fitting</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 6 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Frequency Domain Analysis &amp; Curve Fitting</h1>
+    <p class="lead">Decomposing signals into their frequency components using the FFT and extracting quantitative models from data using least-squares regression.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Represent periodic signals as Fourier series and explain the DFT as the discrete-time equivalent.</li>
+    <li>Interpret FFT output: amplitude spectrum, phase spectrum, frequency resolution, and record length.</li>
+    <li>Apply windowing functions (Hanning, Hamming) to reduce spectral leakage.</li>
+    <li>Fit linear and polynomial models to experimental data using the method of least squares.</li>
+    <li>Apply the Gauss-Newton or Levenberg-Marquardt algorithm concept to nonlinear curve fitting.</li>
+    <li>Assess goodness of fit using R-squared and RMSE; analyze residuals for model validity.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Fourier Series and the DFT</h2>
+  <p>Any periodic signal can be expressed as a sum of sinusoids at the fundamental frequency and its harmonics. The Fourier series provides the theoretical foundation; the Discrete Fourier Transform (DFT) extends this to sampled, finite-length signals.</p>
+  <div class="equation-box">
+    <div class="eq-label">Key FFT Parameters</div>
+    <code>Frequency resolution: &Delta;f = f_s / N  (Hz per bin)
+  where N = number of samples, f_s = sampling rate
+
+Record length:  T = N / f_s  (seconds)
+
+Useful frequency range: 0 to f_s/2  (Nyquist limit)
+
+Amplitude scaling: divide magnitude by N/2 for single-sided spectrum</code>
+  </div>
+  <p>The Fast Fourier Transform (FFT, Cooley-Tukey algorithm) computes the DFT in O(N log N) operations instead of O(N&sup2;), making it practical for real-time use. FFT works most efficiently when N is a power of 2.</p>
+</div>
+
+<div class="content-section">
+  <h2>2. Spectral Leakage and Windowing</h2>
+  <p>The DFT assumes the signal is periodic within the record. If the signal does not complete an exact integer number of cycles, the abrupt truncation at the record boundaries introduces artificial frequency components called spectral leakage. A windowing function tapers the signal to zero at the record edges, reducing leakage at the cost of slightly reduced frequency resolution.</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Rectangular Window</h4>
+      <p>No tapering. Best frequency resolution but worst leakage. Acceptable only when signal frequency aligns exactly with an FFT bin.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Hanning Window</h4>
+      <p>Good leakage reduction, moderate resolution reduction. Most common choice for general-purpose spectral analysis of continuous signals.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Hamming Window</h4>
+      <p>Similar to Hanning but with slightly different coefficients. Better for some transient signals. Widely used in audio and vibration analysis.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Flat-Top Window</h4>
+      <p>Best amplitude accuracy. Used when precise amplitude measurement is critical (calibration). Poor frequency resolution.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Linear Curve Fitting (Least Squares)</h2>
+  <p>Given data pairs (x<sub>i</sub>, y<sub>i</sub>), find the best-fit line y = a<sub>0</sub> + a<sub>1</sub>x that minimizes the sum of squared residuals.</p>
+  <div class="equation-box">
+    <div class="eq-label">Linear Regression Formulas</div>
+    <code>a_1 = [N&sum;(x_i y_i) - &sum;x_i &sum;y_i] / [N&sum;(x_i&sup2;) - (&sum;x_i)&sup2;]
+
+a_0 = (1/N)(&sum;y_i - a_1 &sum;x_i)
+
+R&sup2; = 1 - SS_res / SS_tot
+SS_res = &sum;(y_i - &ycirc;_i)&sup2;   SS_tot = &sum;(y_i - y&#772;)&sup2;
+
+RMSE = &radic;(SS_res / (N-2))</code>
+  </div>
+  <p>R&sup2; = 1.0 means perfect fit. R&sup2; = 0.99 means 99% of variance in y is explained by the model. For sensor calibration curves, R&sup2; &gt; 0.9999 is typically expected.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Frequency Resolution</strong>
+      An FFT is computed from 1024 samples collected at 8192 Hz. What is the frequency resolution? What is the highest frequency representable?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&Delta;f = f_s / N = 8192 / 1024 = 8 Hz per bin</p>
+      <p>f_max = f_s / 2 = 8192 / 2 = 4096 Hz (Nyquist)</p>
+      <code class="answer">Frequency resolution = 8 Hz; Maximum frequency = 4096 Hz</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Spectral Leakage</strong>
+      A 75 Hz sine wave is sampled at 1000 Hz for 0.1 seconds (100 samples). Will spectral leakage occur? Explain.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Frequency resolution = 1000/100 = 10 Hz. The FFT bins are at 0, 10, 20, ..., 70, 80, ... Hz. The 75 Hz signal falls exactly between the 70 Hz and 80 Hz bins. Since no bin aligns with 75 Hz, the record does not contain an integer number of cycles (75 Hz &times; 0.1 s = 7.5 cycles). Yes, significant leakage will occur. Apply a Hanning window to reduce it.</p>
+      <code class="answer">Yes, leakage will occur. 75 Hz falls between bins. Apply Hanning window.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

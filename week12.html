@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; First- &amp; Second-Order System Response</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 12 &mdash; Module 3: Dynamic System Modeling &amp; Analysis</div>
+    <h1>First- &amp; Second-Order System Response</h1>
+    <p class="lead">Characterizing the transient behavior of first- and second-order systems and assessing closed-loop stability using poles, zeros, and the Routh-Hurwitz criterion.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Characterize first-order system step response: time constant, rise time, steady-state value.</li>
+    <li>Identify second-order system parameters from the standard form: &omega;<sub>n</sub>, &zeta;, and damped natural frequency &omega;<sub>d</sub>.</li>
+    <li>Calculate rise time, peak time, settling time, and percent overshoot from &omega;<sub>n</sub> and &zeta;.</li>
+    <li>Apply the Routh-Hurwitz criterion to determine stability from the characteristic equation.</li>
+    <li>Calculate steady-state error for step, ramp, and parabolic inputs based on system type.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. First-Order Systems</h2>
+  <div class="equation-box">
+    <div class="eq-label">First-Order Step Response</div>
+    <code>G(s) = K / (&tau;s + 1)
+
+Step response: y(t) = K&middot;A&middot;[1 - e^(-t/&tau;)]  for A = step magnitude
+
+Time constant &tau;: time to reach 63.2% of final value
+  At t = &tau;:   y = 0.632 &middot; K &middot; A
+  At t = 2&tau;:  y = 0.865 &middot; K &middot; A
+  At t = 3&tau;:  y = 0.950 &middot; K &middot; A
+  At t = 5&tau;:  y = 0.993 &middot; K &middot; A  (considered settled)
+
+Rise time (10% to 90%): t_r &asymp; 2.2&tau;</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Second-Order Systems: Standard Form</h2>
+  <div class="equation-box">
+    <div class="eq-label">Standard Second-Order Transfer Function</div>
+    <code>G(s) = &omega;_n&sup2; / (s&sup2; + 2&zeta;&omega;_n&middot;s + &omega;_n&sup2;)
+
+&omega;_n = undamped natural frequency (rad/s)
+&zeta;   = damping ratio (dimensionless)
+
+Damped natural frequency: &omega;_d = &omega;_n &middot; &radic;(1 - &zeta;&sup2;)  [for &zeta; &lt; 1]</code>
+  </div>
+  <h3>Damping Regimes</h3>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Underdamped (0 &lt; &zeta; &lt; 1)</h4><p>Oscillatory step response. Complex conjugate poles. Systems with &zeta; &asymp; 0.7 give fast response with small overshoot.</p></div>
+    <div class="concept-card"><h4>Critically Damped (&zeta; = 1)</h4><p>Fastest non-oscillatory response. Real repeated poles at s = &minus;&omega;<sub>n</sub>.</p></div>
+    <div class="concept-card"><h4>Overdamped (&zeta; &gt; 1)</h4><p>Slow, non-oscillatory response. Two distinct real poles. Sluggish but no overshoot.</p></div>
+    <div class="concept-card"><h4>Undamped (&zeta; = 0)</h4><p>Purely oscillatory (sinusoidal). No energy dissipation. Unstable in most practical systems.</p></div>
+  </div>
+  <div class="equation-box">
+    <div class="eq-label">Underdamped Step Response Metrics</div>
+    <code>Peak time:     t_p = &pi; / &omega;_d
+
+% Overshoot:   %OS = e^(-&pi;&zeta;/&radic;(1-&zeta;&sup2;)) &times; 100%
+
+Settling time: t_s &asymp; 4 / (&zeta;&omega;_n)   (2% criterion)
+               t_s &asymp; 3 / (&zeta;&omega;_n)   (5% criterion)
+
+Rise time (0 to 100%, underdamped): t_r &asymp; (1.8) / &omega;_n  (approx.)</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Routh-Hurwitz Stability Criterion</h2>
+  <p>A closed-loop system is stable if and only if all roots of the characteristic polynomial have negative real parts (are in the left half s-plane). The Routh-Hurwitz test determines this from the polynomial coefficients without computing roots explicitly.</p>
+  <div class="equation-box">
+    <div class="eq-label">Routh Array Construction</div>
+    <code>Characteristic polynomial: a_n s^n + a_(n-1) s^(n-1) + ... + a_1 s + a_0
+
+Row 1: a_n,  a_(n-2),  a_(n-4), ...
+Row 2: a_(n-1), a_(n-3), a_(n-5), ...
+Row 3 onward: computed from cross-products
+
+Stability condition: All elements in the FIRST COLUMN must have the SAME SIGN.
+Number of sign changes = number of RHP poles (unstable poles).</code>
+  </div>
+  <div class="callout callout-exam">
+    <strong>Necessary Condition (Quick Check)</strong>
+    For a polynomial to possibly be stable, all coefficients must be present (none zero) and all must have the same sign. If any coefficient is missing or has the wrong sign, the system is definitely unstable. But satisfying this does NOT guarantee stability (sufficient condition requires the full Routh array).
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>4. Steady-State Error and System Type</h2>
+  <div class="equation-box">
+    <div class="eq-label">Error Constants and Steady-State Errors</div>
+    <code>System Type = number of open-loop poles at s = 0 (integrators)
+
+Type 0: K_p = lim_{s&rarr;0} G(s)    e_ss(step) = 1/(1+K_p)
+Type 1: K_v = lim_{s&rarr;0} s&middot;G(s)   e_ss(ramp) = 1/K_v
+Type 2: K_a = lim_{s&rarr;0} s&sup2;&middot;G(s)  e_ss(parabola) = 1/K_a
+
+Higher system type: zero error for lower-order inputs
+but may be harder to stabilize.</code>
+  </div>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Second-Order Metrics</strong>
+      A second-order system has &omega;<sub>n</sub> = 10 rad/s and &zeta; = 0.5. Calculate: (a) damped natural frequency, (b) percent overshoot, (c) settling time (2% criterion).
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) &omega;_d = &omega;_n &radic;(1-&zeta;&sup2;) = 10 &times; &radic;(1-0.25) = 10 &times; &radic;0.75 = 10 &times; 0.866 = 8.66 rad/s</p>
+      <p>(b) %OS = e^(-&pi;&times;0.5/&radic;(1-0.25)) &times; 100 = e^(-1.5708/0.866) &times; 100 = e^(-1.8138) &times; 100 = 16.3%</p>
+      <p>(c) t_s = 4/(&zeta;&omega;_n) = 4/(0.5&times;10) = 4/5 = 0.8 s</p>
+      <code class="answer">&omega;_d = 8.66 rad/s, %OS = 16.3%, t_s = 0.8 s</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Routh-Hurwitz</strong>
+      Is the system with characteristic equation s&sup3; + 4s&sup2; + 5s + 2 stable?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Row 1: 1, 5 &nbsp;&nbsp; Row 2: 4, 2</p>
+      <p>Row 3, col 1: (4&times;5 - 1&times;2)/4 = (20-2)/4 = 18/4 = 4.5</p>
+      <p>Row 4, col 1: (4.5&times;2 - 4&times;0)/4.5 = 9/4.5 = 2</p>
+      <p>First column: 1, 4, 4.5, 2 &mdash; all positive, no sign changes.</p>
+      <code class="answer">Stable. All first-column elements positive, zero sign changes, zero RHP poles.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

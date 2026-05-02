@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 — Week 3: Uncertainty Analysis & Calibration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 3 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Uncertainty Analysis &amp; Calibration</h1>
+    <p class="lead">Quantifying measurement quality using the Kline-McClintock method and establishing traceable calibration procedures that meet professional engineering standards.</p>
+  </div>
+</section>
+
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Apply the Kline-McClintock method to propagate elemental uncertainties through a multi-variable model.</li>
+    <li>Distinguish single-sample from multiple-sample uncertainty and design-stage from end-of-test analysis.</li>
+    <li>Define calibration traceability and explain the ISO/ANSI calibration hierarchy.</li>
+    <li>Develop a static calibration curve and report calibration results in standard engineering format.</li>
+    <li>Identify sources of uncertainty in a calibration: interpolation error, hysteresis contribution, and environmental effects.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. The Kline-McClintock Method</h2>
+  <p>When a result R is calculated from multiple independently measured variables x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>n</sub>, each with uncertainty w<sub>xi</sub>, the total uncertainty in R is computed by root-sum-of-squares (RSS) combination of the partial derivative sensitivities:</p>
+  <div class="equation-box">
+    <div class="eq-label">Kline-McClintock Uncertainty Propagation</div>
+    <code>w_R = &radic;[ (&part;R/&part;x_1 &middot; w_x1)&#178; + (&part;R/&part;x_2 &middot; w_x2)&#178; + ... + (&part;R/&part;x_n &middot; w_xn)&#178; ]
+
+where:
+  w_R   = total uncertainty in the result
+  &part;R/&part;x_i = partial derivative (sensitivity coefficient)
+  w_xi  = elemental uncertainty in variable x_i</code>
+  </div>
+  <div class="callout callout-tip">
+    <strong>Physical Meaning</strong>
+    Each term under the radical represents the contribution of one variable's uncertainty to the overall result uncertainty. The RSS combination reflects the statistical independence of the error sources: random errors do not add linearly; their effects combine in quadrature.
+  </div>
+
+  <h3>Example: Power Dissipation</h3>
+  <p>Power P = V &middot; I. If V = 12.0 &plusmn; 0.1 V and I = 2.00 &plusmn; 0.05 A:</p>
+  <div class="equation-box">
+    <div class="eq-label">Example Calculation</div>
+    <code>&part;P/&part;V = I = 2.00 A     contribution = (2.00 &times; 0.1)&#178; = 0.04
+&part;P/&part;I = V = 12.0 V    contribution = (12.0 &times; 0.05)&#178; = 0.36
+
+w_P = &radic;(0.04 + 0.36) = &radic;0.40 &asymp; 0.632 W
+
+Reported: P = 24.0 &plusmn; 0.63 W</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Single-Sample vs. Multiple-Sample Uncertainty</h2>
+  <p>Single-sample uncertainty applies when only one measurement can be taken. It relies on instrument specifications (resolution, accuracy class) rather than experimental statistics. Multiple-sample uncertainty uses repeated measurements to estimate the random component statistically. When both are present, they combine by RSS:</p>
+  <div class="equation-box">
+    <div class="eq-label">Combined Uncertainty</div>
+    <code>w_total = &radic;(w_systematic&#178; + w_random&#178;)</code>
+  </div>
+  <p>Design-stage analysis is performed before testing to verify that the proposed measurement system can achieve the required uncertainty with the available instruments. End-of-test analysis uses actual data to report the uncertainty of the final result.</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Calibration Standards and Traceability</h2>
+  <p>Traceability means every calibration instrument can be linked through an unbroken chain of comparisons to a national or international measurement standard (in the U.S., NIST). Traceability does not guarantee accuracy, but it ensures that the calibration is anchored to a known reference.</p>
+  <p>The calibration hierarchy: International standards &rarr; National standards (NIST) &rarr; Transfer standards &rarr; Working standards &rarr; Instrument under calibration. Each step introduces additional uncertainty, which must be accounted for in the instrument's stated accuracy.</p>
+
+  <h3>Static Calibration Procedure</h3>
+  <ol>
+    <li>Apply known reference inputs spanning the full measurement range in both increasing and decreasing directions (to capture hysteresis).</li>
+    <li>Record corresponding instrument outputs at each level.</li>
+    <li>Plot the calibration curve (output vs. input).</li>
+    <li>Fit a curve (linear or polynomial) and compute residuals.</li>
+    <li>Report: sensitivity, zero offset, linearity error, hysteresis, and uncertainty of each.</li>
+  </ol>
+  <div class="callout callout-exam">
+    <strong>Common Exam Trap</strong>
+    Linearity error is the maximum deviation from the best-fit line, not from the ideal theoretical line. Always fit the best straight line to the data, then measure deviations from that line.
+  </div>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Kline-McClintock</strong>
+      The density of a fluid is calculated as &rho; = m / V. A mass m = 0.500 &plusmn; 0.002 kg is measured in a volume V = 0.000400 &plusmn; 0.000005 m&sup3;. Find the uncertainty in density.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&rho; = m/V = 0.500/0.000400 = 1250 kg/m&sup3;</p>
+      <p>&part;&rho;/&part;m = 1/V = 1/0.000400 = 2500 m&sup3; &rarr; contribution = (2500 &times; 0.002)&#178; = 25</p>
+      <p>&part;&rho;/&part;V = &minus;m/V&#178; = &minus;0.500/(0.000400)&#178; = &minus;3,125,000 &rarr; contribution = (3125000 &times; 0.000005)&#178; = 243.14</p>
+      <p>w_&rho; = &radic;(25 + 243.14) = &radic;268.14 &asymp; 16.4 kg/m&sup3;</p>
+      <code class="answer">&rho; = 1250 &plusmn; 16.4 kg/m&sup3; (1.3% uncertainty)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Dominant Error Identification</strong>
+      Flow rate Q = A &middot; v where A = 0.0100 &plusmn; 0.0002 m&sup2; and v = 3.50 &plusmn; 0.10 m/s. Which variable contributes more to the total uncertainty in Q?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&part;Q/&part;A = v = 3.50 &rarr; contribution = (3.50 &times; 0.0002)&#178; = 4.9 &times; 10&sup-&#8310;</p>
+      <p>&part;Q/&part;v = A = 0.0100 &rarr; contribution = (0.0100 &times; 0.10)&#178; = 1.0 &times; 10&sup-&#8310;</p>
+      <p>w_Q = &radic;(4.9&times;10&sup-&#8310; + 1.0&times;10&sup-&#8310;) &asymp; 7.68&times;10&sup-&#8310; &rarr; w_Q &asymp; 0.000877 m&sup3;/s</p>
+      <code class="answer">Area measurement dominates (contributes ~83% of total uncertainty). Improving area measurement would yield the greatest reduction in overall uncertainty.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

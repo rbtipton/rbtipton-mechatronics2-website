@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Week 4: Advanced Signal Conditioning</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 4 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Advanced Signal Conditioning</h1>
+    <p class="lead">Instrumentation amplifiers, Wheatstone bridge circuits, and the techniques that take a raw sensor signal and make it measurable with confidence.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Explain the architecture and key specifications of an instrumentation amplifier (INA).</li>
+    <li>Calculate INA gain from the external gain resistor and interpret CMRR in dB.</li>
+    <li>Derive the output voltage of quarter-, half-, and full-bridge Wheatstone configurations.</li>
+    <li>Select bridge excitation method and apply lead-wire compensation for remote gauges.</li>
+    <li>Design a bridge circuit for a target output voltage given a strain gauge resistance and gauge factor.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Instrumentation Amplifier (INA)</h2>
+  <p>A standard op-amp rejects common-mode signals imperfectly when built with discrete resistors due to resistor mismatch. The instrumentation amplifier solves this with a three-op-amp architecture where a single external resistor R<sub>G</sub> sets the gain precisely without affecting CMRR.</p>
+  <div class="equation-box">
+    <div class="eq-label">INA Gain and CMRR</div>
+    <code>Gain (A_d) = 1 + (2R / R_G)
+
+where R is an internal precision resistor (e.g., 24.7 k&Omega; for INA128)
+
+CMRR (dB) = 20 &middot; log_10(A_d / A_cm)
+
+A good INA: CMRR &gt; 100 dB at DC, &gt; 80 dB at 60 Hz</code>
+  </div>
+  <p>Common-Mode Rejection Ratio (CMRR) quantifies how well the amplifier rejects a voltage that appears equally on both inputs (e.g., 60 Hz interference from power lines or ground loops). Higher is better. CMRR degrades at higher frequencies.</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Differential Input</h4>
+      <p>The INA amplifies only the difference between the two input terminals (V+ &minus; V&minus;). This is the desired sensor signal.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Common-Mode Input</h4>
+      <p>Any voltage present equally on both inputs (noise, ground offset). The INA suppresses this. CMRR = 20&middot;log(A_d / A_cm).</p>
+    </div>
+    <div class="concept-card">
+      <h4>Input Protection</h4>
+      <p>INAs include clamping diodes and series resistors to protect against overvoltage on the input pins from sensor cable transients.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Input Offset Voltage</h4>
+      <p>A small DC error voltage at the input. Multiplied by gain, it appears at the output. Reduced by trimming or choosing a low-offset INA.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Wheatstone Bridge Theory</h2>
+  <p>A Wheatstone bridge converts a small resistance change (from a strain gauge, RTD, or thermistor) into a measurable voltage. A balanced bridge (all arms equal) produces zero output. A resistance change in one or more arms produces a differential output proportional to that change.</p>
+  <div class="equation-box">
+    <div class="eq-label">Bridge Output Voltage (general)</div>
+    <code>V_out = V_ex &middot; [ R_4/(R_3+R_4) &minus; R_2/(R_1+R_2) ]
+
+For a quarter-bridge (one active arm, gauge factor G_f, strain &epsilon;):
+  &Delta;R/R = G_f &middot; &epsilon;
+
+V_out &asymp; V_ex &middot; (G_f &middot; &epsilon;) / 4     (for small &Delta;R/R)</code>
+  </div>
+  <h3>Bridge Configurations</h3>
+  <ul>
+    <li><strong>Quarter-bridge:</strong> One active arm (one strain gauge). Smallest output. Temperature compensation requires a dummy gauge in an adjacent arm.</li>
+    <li><strong>Half-bridge:</strong> Two active arms on adjacent or opposite sides. Output doubles for adjacent, cancels for opposite if both see same strain.</li>
+    <li><strong>Full-bridge:</strong> All four arms active. Maximum output (4&times; quarter-bridge), best noise immunity, and inherent temperature compensation.</li>
+  </ul>
+  <div class="callout callout-tip">
+    <strong>Temperature Compensation</strong>
+    Placing a dummy (unstrained) gauge in an adjacent bridge arm ensures that temperature changes affect both arms equally, producing no net output change. Both the active gauge and dummy must be the same type at the same temperature.
+  </div>
+  <h3>Lead-Wire Compensation</h3>
+  <p>For remote installations, the resistance of lead wires adds to the gauge resistance and changes with temperature. A 3-wire connection moves one lead wire into each of two adjacent bridge arms, so their resistances cancel in the bridge output. A 4-wire Kelvin connection completely separates force-current and sense-voltage paths.</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Bridge Excitation</h2>
+  <p>Constant-voltage excitation is simpler and most common. Self-heating error exists because power dissipated in the gauge = V<sub>ex</sub>&sup2; / (4R). Constant-current excitation eliminates self-heating variation with resistance change but requires a precision current source. The choice depends on gauge resistance, thermal conductivity of the substrate, and required accuracy.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; INA Gain</strong>
+      An INA128 has an internal resistor R = 24.7 k&Omega;. What value of R<sub>G</sub> is needed to achieve a gain of 100?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>A_d = 1 + 2R/R_G &rarr; R_G = 2R / (A_d &minus; 1) = 2(24700) / (100 &minus; 1) = 49400 / 99 &asymp; 499 &Omega;</p>
+      <code class="answer">R_G &asymp; 499 &Omega; (use standard 499 &Omega; 1% resistor)</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Quarter-Bridge Output</strong>
+      A 350 &Omega; strain gauge with G<sub>f</sub> = 2.05 is configured in a quarter-bridge with V<sub>ex</sub> = 5.0 V. The applied strain is 800 &micro;&epsilon;. Calculate the bridge output voltage.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>V_out = V_ex &middot; (G_f &middot; &epsilon;) / 4 = 5.0 &times; (2.05 &times; 800&times;10&sup-&#8310;) / 4</p>
+      <p>= 5.0 &times; 0.001640 / 4 = 5.0 &times; 0.000410 = 0.00205 V</p>
+      <code class="answer">V_out &asymp; 2.05 mV</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3 &mdash; CMRR</strong>
+      An INA has A<sub>d</sub> = 200 and A<sub>cm</sub> = 0.001. Calculate the CMRR in dB.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>CMRR = 20 &middot; log<sub>10</sub>(200 / 0.001) = 20 &middot; log<sub>10</sub>(200,000) = 20 &times; 5.301 = 106 dB</p>
+      <code class="answer">CMRR = 106 dB (excellent)</code>
+    </div>
+  </div>
+</div>
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

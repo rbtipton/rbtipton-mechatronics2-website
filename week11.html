@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Mathematical Modeling &amp; Laplace Transforms</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 11 &mdash; Module 3: Dynamic System Modeling &amp; Analysis</div>
+    <h1>Mathematical Modeling &amp; Laplace Transforms</h1>
+    <p class="lead">Building differential equation models of physical systems and converting them to transfer functions using the Laplace transform for analysis and control design.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Write differential equations for mechanical, electrical, thermal, and fluid systems using analogies.</li>
+    <li>Apply Laplace transform properties to convert ODEs to algebraic equations in the s-domain.</li>
+    <li>Derive the transfer function from a differential equation or impedance model.</li>
+    <li>Simplify block diagrams using series, parallel, and feedback reduction rules.</li>
+    <li>Convert a transfer function to state-space form and vice versa.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Physical System Analogies</h2>
+  <p>Mechanical, electrical, thermal, and fluid systems share mathematical structure. Identifying the analogs allows transfer of analysis methods across domains.</p>
+  <table class="eq-table">
+    <thead><tr><th>Quantity</th><th>Mechanical (Trans.)</th><th>Electrical</th><th>Thermal</th><th>Fluid</th></tr></thead>
+    <tbody>
+      <tr><td>Through variable</td><td>Force F (N)</td><td>Current i (A)</td><td>Heat flow Q (W)</td><td>Flow rate q (m&sup3;/s)</td></tr>
+      <tr><td>Across variable</td><td>Velocity v (m/s)</td><td>Voltage V (V)</td><td>Temperature T (&deg;C)</td><td>Pressure P (Pa)</td></tr>
+      <tr><td>Energy storage 1</td><td>Mass m (kg)</td><td>Inductance L (H)</td><td>&mdash;</td><td>Inertance I</td></tr>
+      <tr><td>Energy storage 2</td><td>Spring 1/k</td><td>Capacitance C (F)</td><td>Thermal cap. C_th</td><td>Fluid cap.</td></tr>
+      <tr><td>Dissipation</td><td>Damper b</td><td>Resistance R (&Omega;)</td><td>Thermal resist. R_th</td><td>Fluid resist.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="content-section">
+  <h2>2. Laplace Transform Properties</h2>
+  <div class="equation-box">
+    <div class="eq-label">Key Laplace Transform Pairs and Properties</div>
+    <code>Unit step:         L{u(t)} = 1/s
+Exponential:       L{e^(-at)} = 1/(s+a)
+Sine:              L{sin(&omega;t)} = &omega;/(s&sup2;+&omega;&sup2;)
+Cosine:            L{cos(&omega;t)} = s/(s&sup2;+&omega;&sup2;)
+
+Differentiation:   L{dx/dt} = s&middot;X(s) - x(0)
+Integration:       L{&int;x dt} = X(s)/s
+
+Initial Value:     lim_{t&rarr;0+} x(t) = lim_{s&rarr;&infin;} s&middot;X(s)
+Final Value:       lim_{t&rarr;&infin;} x(t) = lim_{s&rarr;0} s&middot;X(s)  [if stable]</code>
+  </div>
+  <p>The Laplace transform converts a differential equation into an algebraic equation in the complex frequency variable s = &sigma; + j&omega;. Solving the algebraic equation and inverse-transforming gives the time-domain response.</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Transfer Functions</h2>
+  <p>The transfer function G(s) = Y(s)/U(s) is the ratio of output to input in the Laplace domain, assuming zero initial conditions. It completely characterizes the input-output behavior of a linear, time-invariant (LTI) system.</p>
+  <div class="equation-box">
+    <div class="eq-label">Mass-Spring-Damper Example</div>
+    <code>ODE: m&ddot;x + b&dot;x + kx = F(t)
+
+Laplace (zero ICs): ms&sup2;X(s) + bsX(s) + kX(s) = F(s)
+
+Transfer function: G(s) = X(s)/F(s) = 1 / (ms&sup2; + bs + k)</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>4. Block Diagram Algebra</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Series (Cascade)</h4><p>G_total = G_1 &middot; G_2 &middot; ... &middot; G_n. Multiply transfer functions of blocks in series.</p></div>
+    <div class="concept-card"><h4>Parallel</h4><p>G_total = G_1 + G_2 + ... + G_n. Add transfer functions of blocks in parallel.</p></div>
+    <div class="concept-card"><h4>Negative Feedback</h4><p>G_closed = G_forward / (1 + G_forward &middot; H_feedback). The fundamental closed-loop formula.</p></div>
+    <div class="concept-card"><h4>Positive Feedback</h4><p>G_closed = G_forward / (1 &minus; G_forward &middot; H_feedback). Uncommon; can be unstable.</p></div>
+  </div>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Transfer Function Derivation</strong>
+      A series RC circuit has input voltage V_in and output voltage across the capacitor V_out. Derive the transfer function G(s) = V_out(s) / V_in(s).
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Using voltage divider in the s-domain: V_out = V_in &middot; Z_C / (Z_R + Z_C) = V_in &middot; (1/sC) / (R + 1/sC)</p>
+      <p>Multiply numerator and denominator by sC: G(s) = 1 / (1 + sRC) = (1/RC) / (s + 1/RC)</p>
+      <code class="answer">G(s) = 1 / (1 + &tau;s)  where &tau; = RC (first-order low-pass filter)</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Final Value Theorem</strong>
+      A system has transfer function G(s) = 5 / (s(s+2)(s+5)). A unit step input U(s) = 1/s is applied. Find the steady-state output.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Y(s) = G(s) &middot; U(s) = 5 / (s&sup2;(s+2)(s+5))</p>
+      <p>Final value: lim_{s&rarr;0} s &middot; Y(s) = lim_{s&rarr;0} s &middot; 5 / (s&sup2;(s+2)(s+5)) = lim_{s&rarr;0} 5 / (s(s+2)(s+5))</p>
+      <p>= 5 / (0 &middot; 2 &middot; 5) &rarr; &infin; (output grows without bound &mdash; system has a double integrator, non-converging step response)</p>
+      <code class="answer">The final value theorem gives &infin;. This system has a pole at s = 0 (integrator) in the plant; a ramp input would be needed for bounded steady-state error analysis.</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3 &mdash; Thermal Model</strong>
+      A lumped thermal mass m&middot;c_p = 500 J/&deg;C is connected to ambient through a thermal resistance R_th = 0.4 &deg;C/W. Write the transfer function T(s) / Q(s) where Q is heat input in Watts.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>ODE: (m&middot;c_p)&middot;dT/dt + T/R_th = Q(t) &rarr; (m&middot;c_p)&middot;s&middot;T(s) + T(s)/R_th = Q(s)</p>
+      <p>T(s)[(m&middot;c_p)&middot;s + 1/R_th] = Q(s)</p>
+      <p>G(s) = T(s)/Q(s) = R_th / (1 + (m&middot;c_p&middot;R_th)&middot;s) = 0.4 / (1 + 200s)</p>
+      <code class="answer">G(s) = 0.4 / (1 + 200s)  (&tau; = 200 s, DC gain = 0.4 &deg;C/W)</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

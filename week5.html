@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 — Week 5: Active Filters & Data Acquisition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 5 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Active Filters &amp; Data Acquisition</h1>
+    <p class="lead">Designing analog filters to shape signals before digitization, and configuring DAQ systems to correctly capture those signals without aliasing artifacts.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Design first- and second-order Butterworth low-pass, high-pass, and band-pass active filters.</li>
+    <li>Specify filter cutoff frequency, order, and roll-off rate for a given application.</li>
+    <li>Explain the Nyquist-Shannon sampling theorem and define the Nyquist frequency.</li>
+    <li>Calculate minimum sampling rate to prevent aliasing given maximum signal frequency.</li>
+    <li>Quantify quantization error and effective number of bits (ENOB) for an ADC system.</li>
+    <li>Specify an anti-aliasing filter given a sampling rate and required stop-band attenuation.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Active Filter Fundamentals</h2>
+  <p>Active filters use op-amps with RC feedback networks to achieve filtering without inductors. Advantages over passive RC filters: no signal attenuation in the passband, higher input impedance, lower output impedance, and ability to cascade stages without loading.</p>
+
+  <h3>Filter Characterization Parameters</h3>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Cutoff Frequency (f<sub>c</sub>)</h4>
+      <p>The -3 dB frequency: where output power drops to half (-3 dB = 0.707 of input voltage). The boundary between passband and transition band.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Filter Order (n)</h4>
+      <p>Determines the roll-off slope. Each pole adds -20 dB/decade. A 2nd-order filter rolls off at -40 dB/decade beyond f<sub>c</sub>.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Butterworth Response</h4>
+      <p>Maximally flat passband (no ripple). Moderate roll-off. Best choice when flat frequency response matters more than transition sharpness.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Chebyshev Response</h4>
+      <p>Steeper roll-off than Butterworth at the cost of passband ripple. Used when sharp transition between pass and stop bands is critical.</p>
+    </div>
+  </div>
+
+  <h3>Sallen-Key 2nd-Order Low-Pass (Butterworth)</h3>
+  <div class="equation-box">
+    <div class="eq-label">Cutoff Frequency</div>
+    <code>f_c = 1 / (2&pi; &middot; R &middot; C)     (for equal R, equal C design)
+
+For Butterworth Q = 0.707:
+  Select R1 = R2 = R, C1 = 2C, C2 = C  (or use tables)
+
+Roll-off above f_c: -40 dB/decade (2nd order)</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. The Nyquist-Shannon Sampling Theorem</h2>
+  <p>To faithfully reconstruct a continuous signal from its digital samples, the sampling rate must be at least twice the highest frequency component present in the signal. Sampling below this rate causes aliasing.</p>
+  <div class="equation-box">
+    <div class="eq-label">Nyquist Criterion</div>
+    <code>f_s &ge; 2 &middot; f_max     (Nyquist criterion)
+
+f_Nyquist = f_s / 2    (highest representable frequency)
+
+In practice: use f_s = 5 to 10 &times; f_max to leave margin
+for realistic (imperfect) anti-aliasing filter roll-off.</code>
+  </div>
+
+  <h3>Aliasing</h3>
+  <p>When a signal component above f_Nyquist is sampled, it "folds" back into the spectrum and appears as a false low-frequency component. Aliased frequencies cannot be distinguished from real signals after digitization. The only cure is an anti-aliasing filter applied <em>before</em> the ADC.</p>
+  <div class="callout callout-exam">
+    <strong>Exam Key Point</strong>
+    Anti-aliasing filters must have their cutoff frequency set below f_Nyquist = f_s / 2, and they must attenuate out-of-band signals to below the ADC's quantization noise floor by f_Nyquist.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Data Acquisition Architecture</h2>
+  <p>A complete DAQ chain: Anti-aliasing filter &rarr; Sample-and-hold (S/H) &rarr; Multiplexer (MUX) &rarr; Analog-to-Digital Converter (ADC) &rarr; Digital bus.</p>
+  <p>The sample-and-hold circuit freezes the analog value during the ADC conversion time (aperture time). The multiplexer sequentially connects multiple channels to a single ADC &mdash; note that multiplexed channels are not simultaneously sampled.</p>
+  <div class="equation-box">
+    <div class="eq-label">Quantization Error and ENOB</div>
+    <code>Quantization step size: &Delta; = V_FSR / 2^N
+
+Quantization noise (RMS): e_q = &Delta; / &radic;12
+
+ENOB = (SNR_measured - 1.76) / 6.02
+
+where SNR is in dB. Ideal N-bit ADC: SNR = 6.02N + 1.76 dB</code>
+  </div>
+  <p>ENOB (Effective Number of Bits) reflects actual ADC performance degraded by noise, nonlinearity, and distortion. A 16-bit ADC may only achieve 14 ENOB in practice.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Anti-Aliasing Filter</strong>
+      A DAQ system samples at 10 kHz. An accelerometer signal contains components up to 3 kHz. Specify the minimum required cutoff frequency for an ideal brick-wall anti-aliasing filter. With a real 2nd-order Butterworth, what cutoff would you choose and why?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Nyquist frequency = f_s / 2 = 5 kHz. An ideal filter would cut off exactly at 5 kHz to prevent aliasing.</p>
+      <p>However, a 2nd-order Butterworth has a gradual roll-off. At 5 kHz a signal component must be attenuated to below quantization noise. Setting f_c = 3 kHz (equal to signal bandwidth) leaves 1 octave (3 to 5 kHz) for the filter to attenuate. At 2 octaves above f_c, a 2nd-order filter attenuates by about 40 dB &times; 2 = 80 dB, which is typically sufficient.</p>
+      <code class="answer">Ideal brick-wall: f_c = 5 kHz. Real 2nd-order Butterworth: f_c &asymp; 3 kHz. Increasing sampling rate to &ge;30 kHz is preferred in practice.</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Quantization</strong>
+      A 10-bit ADC with a 5 V full-scale range digitizes a signal. Calculate the quantization step size and RMS quantization noise voltage.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&Delta; = V_FSR / 2^N = 5.0 / 2^10 = 5.0 / 1024 &asymp; 4.88 mV</p>
+      <p>e_q (RMS) = &Delta; / &radic;12 = 4.88 / 3.464 &asymp; 1.41 mV</p>
+      <code class="answer">Step size &asymp; 4.88 mV, RMS quantization noise &asymp; 1.41 mV</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3 &mdash; Aliasing</strong>
+      A 400 Hz sine wave is sampled at 500 Hz. At what frequency does the alias appear in the digitized spectrum?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Nyquist = 500/2 = 250 Hz. The 400 Hz signal is above Nyquist. Alias frequency = |f_signal - f_s| = |400 - 500| = 100 Hz. Alternatively: alias = f_s - f_signal = 500 - 400 = 100 Hz.</p>
+      <code class="answer">Alias appears at 100 Hz. The 400 Hz component is indistinguishable from a 100 Hz signal in the digitized data.</code>
+    </div>
+  </div>
+</div>
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

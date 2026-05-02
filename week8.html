@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Pressure Measurement</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 8 &mdash; Module 2: Advanced Sensor Systems</div>
+    <h1>Pressure Measurement</h1>
+    <p class="lead">Technologies and signal chains for measuring absolute, gauge, and differential pressure in static and dynamic applications.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Distinguish absolute, gauge, and differential pressure and select the appropriate measurement type.</li>
+    <li>Describe the operating principle of piezoresistive, piezoelectric, and capacitive pressure transducers.</li>
+    <li>Specify a pressure transducer given range, accuracy, and frequency response requirements.</li>
+    <li>Explain static vs. dynamic pressure measurement and the role of acoustic resonance in tubing.</li>
+    <li>Identify sources of error in pressure measurement: thermal effects, zero drift, and mounting orientation.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Pressure Measurement Types</h2>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Absolute Pressure</h4><p>Measured relative to a perfect vacuum (0 Pa). Used for atmospheric science, altitude, and thermodynamic calculations. Reference: sealed vacuum cavity.</p></div>
+    <div class="concept-card"><h4>Gauge Pressure</h4><p>Measured relative to local atmospheric pressure. Used for process control, tire pressure, hydraulics. Reference: atmospheric vent port.</p></div>
+    <div class="concept-card"><h4>Differential Pressure</h4><p>Difference between two process pressures. Used for flow measurement (orifice, Pitot), filter monitoring, and level measurement.</p></div>
+    <div class="concept-card"><h4>Sealed (vacuum) Reference</h4><p>Absolute sensor with a sealed reference cavity. Eliminates atmospheric variation but must be calibrated at reference condition.</p></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Transducer Technologies</h2>
+  <h3>Piezoresistive (Silicon Bridge)</h3>
+  <p>The most common technology for low-to-medium pressure ranges (0 to ~1000 bar). Diffused silicon strain gauges on a thin silicon diaphragm form a Wheatstone bridge. Applied pressure deflects the diaphragm, changing gauge resistances and producing a differential output voltage. Excellent linearity, fast response, and low cost. Temperature-sensitive &mdash; requires compensation.</p>
+  <div class="equation-box">
+    <div class="eq-label">Piezoresistive Bridge Output</div>
+    <code>V_out = V_ex &middot; S &middot; P
+
+where S = sensitivity (mV/V per full-scale pressure)
+Typical: 1 to 10 mV/V FSO (full-scale output)</code>
+  </div>
+
+  <h3>Piezoelectric (Charge Output)</h3>
+  <p>Piezoelectric crystals (quartz, PZT) generate a charge proportional to applied pressure. High frequency response (&gt;100 kHz) makes them ideal for dynamic measurements: shock waves, combustion, ballistics. Cannot measure DC (static) pressure &mdash; charge leaks away. Requires charge amplifier (electrometer) with very high input impedance.</p>
+
+  <h3>Capacitive</h3>
+  <p>A flexible diaphragm forms one plate of a capacitor. Deflection changes the capacitance, which is converted to voltage by an oscillator circuit. Very low temperature coefficient. Excellent for low-pressure and vacuum applications.</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Dynamic Pressure Measurement</h2>
+  <p>Pressure transducers connected by tubing to the measurement point introduce a dynamic error: the tubing and cavity form a Helmholtz resonator with a resonance frequency that can distort the measured signal. For accurate dynamic measurement:</p>
+  <ul>
+    <li>Minimize tubing length and diameter</li>
+    <li>Mount the transducer flush with the pressure tap (no tubing)</li>
+    <li>Use a sensor with natural frequency well above the highest signal frequency</li>
+  </ul>
+  <div class="callout callout-info">
+    <strong>Proof Pressure vs. Burst Pressure</strong>
+    Proof pressure is the maximum overpressure the transducer can withstand without permanent damage or output shift. Burst pressure is the absolute maximum before physical rupture. Always select a transducer with a full-scale range at least 2&times; the maximum expected pressure.
+  </div>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Transducer Output</strong>
+      A piezoresistive pressure transducer has a sensitivity of 2 mV/V and a full-scale range of 0 to 200 kPa. It is excited with 10 V. What is the output voltage at 75 kPa?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Output at FSO = V_ex &times; S = 10 &times; 2 mV/V = 20 mV (at 200 kPa)</p>
+      <p>Output at 75 kPa = 20 mV &times; (75/200) = 20 &times; 0.375 = 7.5 mV</p>
+      <code class="answer">V_out = 7.5 mV at 75 kPa</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Transducer Selection</strong>
+      You need to measure combustion pressure in an engine cylinder, which peaks at 8 MPa and oscillates at 800 Hz. Should you use a piezoresistive or piezoelectric sensor? Justify your answer.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Combustion pressure is a dynamic, rapidly changing signal (not static). Piezoelectric sensors are designed for dynamic measurement with high frequency response (easily handles 800 Hz). They tolerate the high temperature environment of a cylinder better. The lack of DC response is acceptable since mean pressure is not the engineering interest in combustion analysis (only the dynamic variation matters).</p>
+      <code class="answer">Piezoelectric transducer. Dynamic application, high frequency, high temperature &mdash; piezoresistive sensors drift with temperature and have lower frequency limits.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

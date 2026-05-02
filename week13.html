@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Frequency Response &amp; System Identification</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 13 &mdash; Module 3: Dynamic System Modeling &amp; Analysis</div>
+    <h1>Frequency Response &amp; System Identification</h1>
+    <p class="lead">Constructing and interpreting Bode plots, assessing stability margins, and extracting system parameters from experimental step and frequency response data.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Construct a Bode magnitude and phase plot by hand using asymptotic approximations.</li>
+    <li>Define and calculate gain margin and phase margin from the Bode plot.</li>
+    <li>Relate damping ratio to resonance peak magnification in second-order systems.</li>
+    <li>Extract time constant, natural frequency, and damping ratio from step response data.</li>
+    <li>Describe swept-sine and random noise excitation methods for frequency response measurement.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Bode Plot Construction</h2>
+  <p>A Bode plot displays the sinusoidal transfer function magnitude (in dB) and phase (in degrees) as functions of log frequency. Asymptotic approximations allow hand construction from pole-zero locations.</p>
+  <div class="equation-box">
+    <div class="eq-label">Bode Plot Building Blocks</div>
+    <code>Gain K:     magnitude = 20&middot;log_10|K| dB (flat line), phase = 0&deg; (or 180&deg; if K&lt;0)
+
+Integrator 1/s:  magnitude slope -20 dB/decade, phase = -90&deg; (constant)
+
+Simple pole at s = -a:  G(s) = 1/(s/a + 1)
+  Below &omega; = a:   0 dB, 0&deg;
+  Above &omega; = a:   -20 dB/decade, approaches -90&deg;
+  At &omega; = a:      asymptotic approx -3 dB error, -45&deg; exact
+
+Simple zero at s = -a:  G(s) = (s/a + 1)
+  Below &omega; = a:   0 dB, 0&deg;
+  Above &omega; = a:   +20 dB/decade, approaches +90&deg;
+
+Second-order pair:  G(s) = &omega;_n&sup2;/(s&sup2;+2&zeta;&omega;_n s+&omega;_n&sup2;)
+  Below &omega;_n:    0 dB, 0&deg;
+  Above &omega;_n:    -40 dB/decade, approaches -180&deg;
+  At &omega;_n:       peak of 1/(2&zeta;) = -20&middot;log(2&zeta;) dB (for underdamped)</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Gain Margin and Phase Margin</h2>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Phase Crossover Frequency (&omega;<sub>pc</sub>)</h4>
+      <p>Frequency where open-loop phase = &minus;180&deg;. At this frequency, the feedback becomes positive and the system is on the edge of instability.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Gain Margin (GM)</h4>
+      <p>The additional gain that can be added before instability. GM = &minus;|G(j&omega;<sub>pc</sub>)|<sub>dB</sub>. Positive GM means stable. Target: GM &gt; 6 dB.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Gain Crossover Frequency (&omega;<sub>gc</sub>)</h4>
+      <p>Frequency where |G(j&omega;)| = 1 (0 dB). This is the approximate closed-loop bandwidth.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Phase Margin (PM)</h4>
+      <p>PM = 180&deg; + &angle;G(j&omega;<sub>gc</sub>). How much additional phase lag before instability. Target: PM &gt; 45&deg;. PM &asymp; 45&deg; gives &zeta; &asymp; 0.45.</p>
+    </div>
+  </div>
+  <div class="callout callout-tip">
+    <strong>PM to Damping Ratio Approximation</strong>
+    For a second-order system: &zeta; &asymp; PM/100 (in degrees). So PM = 60&deg; &rarr; &zeta; &asymp; 0.6. This approximation is useful for quick design checks.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Experimental System Identification</h2>
+  <p>When an analytical model is unavailable, system parameters can be extracted from experimental data.</p>
+  <h3>From Step Response</h3>
+  <div class="equation-box">
+    <div class="eq-label">Parameter Extraction from Step Response</div>
+    <code>First-order: &tau; = time to reach 63.2% of final value
+
+Second-order (underdamped):
+  &omega;_d = 2&pi; / T_d   (T_d = period of damped oscillation)
+  &zeta; = -ln(%OS/100) / &radic;(&pi;&sup2; + [ln(%OS/100)]&sup2;)
+  &omega;_n = &omega;_d / &radic;(1 - &zeta;&sup2;)</code>
+  </div>
+  <h3>From Frequency Response</h3>
+  <p>Swept-sine excitation: apply sinusoids at each frequency, measure magnitude and phase of output. Coherence function (0 to 1) indicates how well output is linearly related to input &mdash; values below 0.9 indicate nonlinearity or poor signal-to-noise. Random noise (white noise) allows simultaneous excitation of all frequencies using cross-spectral methods.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; System Identification</strong>
+      A step response experiment shows 25% overshoot and a damped oscillation period of 0.5 s. Find &zeta;, &omega;<sub>d</sub>, and &omega;<sub>n</sub>.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&zeta; = -ln(0.25) / &radic;(&pi;&sup2; + [ln(0.25)]&sup2;) = 1.386 / &radic;(9.870 + 1.921) = 1.386 / &radic;11.791 = 1.386 / 3.434 = 0.404</p>
+      <p>&omega;_d = 2&pi; / T_d = 2&pi; / 0.5 = 12.57 rad/s</p>
+      <p>&omega;_n = &omega;_d / &radic;(1-&zeta;&sup2;) = 12.57 / &radic;(1-0.163) = 12.57 / &radic;0.837 = 12.57 / 0.915 = 13.74 rad/s</p>
+      <code class="answer">&zeta; = 0.404, &omega;_d = 12.57 rad/s, &omega;_n = 13.74 rad/s</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Gain Margin</strong>
+      At the phase crossover frequency, the open-loop magnitude is measured as &minus;10 dB. What is the gain margin and is the system stable?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>GM = &minus;|G(j&omega;_pc)|_dB = &minus;(&minus;10 dB) = +10 dB</p>
+      <code class="answer">GM = +10 dB. Positive gain margin means stable. The loop gain could increase by 10 dB (factor of 3.16) before instability.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

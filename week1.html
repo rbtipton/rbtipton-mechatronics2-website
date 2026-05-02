@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 — Week 1: Measurement System Performance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 1 &mdash; Module 1: Precision Measurement &amp; Signal Science</div>
+    <h1>Measurement System Performance</h1>
+    <p class="lead">Understanding the vocabulary and performance metrics that define a professional measurement system: the foundation for everything that follows in this course.</p>
+  </div>
+</section>
+
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Define the key terminology in a measurement system: measurand, transducer, signal conditioning, DAQ, and indication.</li>
+    <li>Distinguish and quantify static performance metrics: accuracy, precision, resolution, sensitivity, linearity, hysteresis, and deadband.</li>
+    <li>Explain environmental loading effects and their impact on measurement quality.</li>
+    <li>Select appropriate instruments for a given application based on performance specifications.</li>
+    <li>Recognize the difference between a measurement and a number, and explain why that distinction matters in engineering practice.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. The Measurement System Chain</h2>
+  <p>Every measurement system can be decomposed into a standard signal chain. Understanding each stage is essential for diagnosing errors and designing reliable systems.</p>
+  <div class="concept-grid">
+    <div class="concept-card">
+      <h4>Measurand</h4>
+      <p>The physical quantity being measured (temperature, pressure, strain, velocity, etc.). The measurand is the true value your system is trying to observe.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Transducer / Sensor</h4>
+      <p>Converts the measurand into an electrical signal (voltage, current, resistance, charge). The transducer introduces the first opportunity for error.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Signal Conditioning</h4>
+      <p>Amplification, filtering, impedance matching, and linearization applied to the raw transducer output before digitization or display.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Data Acquisition (DAQ)</h4>
+      <p>Digitizes the conditioned analog signal (ADC) and transfers it to a computer or microcontroller for storage or further processing.</p>
+    </div>
+    <div class="concept-card">
+      <h4>Indication / Output</h4>
+      <p>The final displayed or recorded value. The indication is what we report &mdash; ideally equal to the measurand, but always affected by the chain above it.</p>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Static Performance Metrics</h2>
+  <h3>Accuracy</h3>
+  <p>Accuracy describes the closeness of a measurement to the true value. It is typically expressed as a percentage of full-scale output (FSO) or as an absolute value. A highly accurate instrument may not be precise, and vice versa.</p>
+  <div class="equation-box">
+    <div class="eq-label">Accuracy (% FSO)</div>
+    <code>Accuracy = |(Indicated Value - True Value)| / Full-Scale Range  x  100%</code>
+  </div>
+
+  <h3>Precision (Repeatability)</h3>
+  <p>Precision describes how consistently an instrument returns the same reading for the same input, regardless of whether that reading is close to the true value. Precision is quantified statistically by the standard deviation of repeated measurements.</p>
+
+  <h3>Resolution</h3>
+  <p>The smallest change in the measurand that produces a detectable change in the instrument output. For a digital display, resolution equals one count. For an ADC, resolution = Full-Scale Range / 2^N where N is the number of bits.</p>
+  <div class="equation-box">
+    <div class="eq-label">ADC Resolution</div>
+    <code>Resolution (V/count) = V_ref / 2^N</code>
+  </div>
+
+  <h3>Sensitivity</h3>
+  <p>The slope of the instrument's output-vs-input curve (transfer function). Units are output units per input unit (e.g., mV/N for a force sensor, or mV/&deg;C for a thermocouple). Higher sensitivity means a larger output signal per unit of input, which generally improves signal-to-noise ratio.</p>
+
+  <h3>Linearity</h3>
+  <p>The deviation of the actual calibration curve from a specified straight line, usually expressed as a percent of full-scale. A linear sensor simplifies signal processing; a nonlinear sensor requires a linearization table or equation.</p>
+
+  <h3>Hysteresis</h3>
+  <p>The difference in output for the same input value depending on whether the input is increasing or decreasing. Hysteresis is caused by friction, magnetic effects, or mechanical play. It is expressed as a percentage of full-scale and represents a fundamental limit on accuracy.</p>
+
+  <h3>Deadband</h3>
+  <p>The range of input values over which there is no change in output. Deadband is common in mechanical linkages, relay-controlled systems, and backlash-prone actuators. It is distinct from resolution: deadband refers to a zone of insensitivity, not the minimum detectable increment.</p>
+
+  <h3>Dynamic Range</h3>
+  <p>The ratio of the maximum measurable value to the minimum measurable value (or minimum detectable signal), often expressed in decibels: Dynamic Range (dB) = 20 &middot; log10(Max / Min).</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Loading Effects</h2>
+  <p>When a sensor is connected to a circuit or mechanical system, it inevitably draws energy from that system and alters the quantity being measured. This is a loading effect.</p>
+  <div class="callout callout-warn">
+    <strong>Key Principle</strong>
+    A voltmeter with finite input impedance loads the circuit it measures. A pressure transducer with a finite compliance volume changes the pressure in a small cavity. Loading effects are never zero &mdash; they can only be minimized by proper instrument selection.
+  </div>
+  <p>The goal is to select instruments whose impedance (electrical or mechanical) is dramatically different from the source impedance &mdash; typically by a factor of 100:1 or more &mdash; to limit loading error to below 1%.</p>
+</div>
+
+<div class="content-section">
+  <h2>4. Environmental Effects</h2>
+  <p>Temperature is the most common environmental variable affecting sensor accuracy. Nearly all electronic components have temperature-dependent characteristics. Other environmental effects include humidity, vibration, electromagnetic interference (EMI), and supply voltage variation. Instrument datasheets specify these as "temperature coefficient," "sensitivity error," or "EMI susceptibility."</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Resolution</strong>
+      A 12-bit ADC has a reference voltage of 3.3 V. What is its voltage resolution in millivolts per count?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>The number of discrete digital levels for a 12-bit ADC is 2<sup>12</sup> = 4096.</p>
+      <p>Resolution = V_ref / 2<sup>N</sup> = 3.3 V / 4096 = 0.000806 V/count</p>
+      <code class="answer">Resolution &asymp; 0.806 mV/count</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Accuracy vs. Precision</strong>
+      Five repeated measurements of a 100.0 kPa reference pressure yield: 98.2, 98.4, 98.1, 98.3, 98.2 kPa. Characterize the accuracy and precision of this instrument.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Mean = (98.2 + 98.4 + 98.1 + 98.3 + 98.2) / 5 = 491.2 / 5 = 98.24 kPa</p>
+      <p>Accuracy error = |98.24 &minus; 100.0| = 1.76 kPa (1.76% of true value &mdash; systematic error, likely a bias).</p>
+      <p>Standard deviation = &radic;[(sum of squared deviations)/4] &asymp; 0.114 kPa (high precision &mdash; readings cluster tightly).</p>
+      <code class="answer">The sensor is precise (low scatter) but inaccurate (systematic bias of ~1.76 kPa below true value).</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3 &mdash; Sensitivity</strong>
+      A load cell produces an output of 0 mV at 0 N and 24.8 mV at 500 N. What is its sensitivity in mV/N?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Sensitivity = &Delta;Output / &Delta;Input = (24.8 &minus; 0) mV / (500 &minus; 0) N</p>
+      <code class="answer">Sensitivity = 0.0496 mV/N</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 4 &mdash; Dynamic Range</strong>
+      A data acquisition system can measure signals from a minimum of 5 mV to a maximum of 10 V. Express the dynamic range in decibels.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Dynamic Range (dB) = 20 &middot; log<sub>10</sub>(10 V / 0.005 V) = 20 &middot; log<sub>10</sub>(2000)</p>
+      <p>= 20 &middot; 3.301 = 66.02 dB</p>
+      <code class="answer">Dynamic Range &asymp; 66 dB</code>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

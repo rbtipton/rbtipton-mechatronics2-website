@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Final Exam Study Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Final Examination &mdash; Finals Week &nbsp;|&nbsp; Comprehensive</div>
+    <h1>Final Exam Study Guide</h1>
+    <p class="lead">Comprehensive review of all five modules with emphasis on PID control, digital implementation, and system integration. All prior modules are also represented.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Exam Coverage</h2>
+  <ul>
+    <li>Modules 1-2: Measurement science, statistics, uncertainty, signal conditioning, sensor systems (same scope as Midterm 1)</li>
+    <li>Module 3: Dynamic modeling, transfer functions, step response, stability, Bode plots (same scope as Midterm 2)</li>
+    <li>Module 4 (primary emphasis): PID control structure, Ziegler-Nichols tuning, ITAE, anti-windup, closed-loop stability</li>
+    <li>Module 5 (primary emphasis): Discretization (Tustin, Euler), digital PID, FSM design, communication protocols, system integration</li>
+    <li>Exam Format: Closed book, one 8.5 x 11&rdquo; hand-written formula card. Scientific calculator required.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>Key Equations Reference Card</h2>
+  <table class="eq-table">
+    <thead><tr><th>Topic</th><th>Equation / Formula</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Kline-McClintock</td><td>w_R = &radic;&sum;(&part;R/&part;x_i &middot; w_xi)&sup2;</td><td>RSS uncertainty propagation</td></tr>
+      <tr><td>Confidence Interval</td><td>x&#772; &plusmn; t&middot;s/&radic;N</td><td>t from table at df = N-1</td></tr>
+      <tr><td>INA Gain</td><td>A = 1 + 2R/R_G</td><td>R = internal precision resistor</td></tr>
+      <tr><td>Quarter-bridge</td><td>V_out = V_ex&middot;G_f&middot;&epsilon;/4</td><td>Linear approximation</td></tr>
+      <tr><td>Nyquist</td><td>f_s &ge; 2&middot;f_max</td><td>Minimum sampling rate</td></tr>
+      <tr><td>ADC resolution</td><td>&Delta; = V_FSR/2&sup_N</td><td>Step size per count</td></tr>
+      <tr><td>CJC correction</td><td>V_corr = V_meas + V_CJC(T_ref)</td><td>Type K: ~41 &micro;V/&deg;C</td></tr>
+      <tr><td>Pt100 linear</td><td>R(T) &asymp; 100(1 + 0.00385T)</td><td>T in &deg;C; 0-850&deg;C range</td></tr>
+      <tr><td>Laplace diff.</td><td>L{dx/dt} = sX(s) - x(0)</td><td>Key property</td></tr>
+      <tr><td>Closed-loop TF</td><td>G_CL = G/(1+GH)</td><td>Unity feedback: H=1</td></tr>
+      <tr><td>2nd order &omega;_d</td><td>&omega;_d = &omega;_n&radic;(1-&zeta;&sup2;)</td><td>Underdamped only</td></tr>
+      <tr><td>%OS</td><td>e^(-&pi;&zeta;/&radic;(1-&zeta;&sup2;))&times;100%</td><td>Underdamped step response</td></tr>
+      <tr><td>Settling time</td><td>t_s = 4/(&zeta;&omega;_n)</td><td>2% criterion</td></tr>
+      <tr><td>PID continuous</td><td>u = K_p&middot;e + K_i&int;e dt + K_d&middot;de/dt</td><td>Parallel form</td></tr>
+      <tr><td>Z-N PID (FOPDT)</td><td>K_p=1.2T/(KL), T_i=2L, T_d=0.5L</td><td>Reaction curve method</td></tr>
+      <tr><td>Discrete PI (Tustin)</td><td>I[k]=I[k-1]+(K_i&middot;T_s/2)(e[k]+e[k-1])</td><td>Tustin integration</td></tr>
+      <tr><td>Encoder &theta;_res</td><td>360&deg;/(4&times;PPR)</td><td>Quadrature decoding</td></tr>
+      <tr><td>Orifice flow</td><td>Q = C_d&middot;A_2&middot;&radic;(2&Delta;P/(&rho;(1-(A_2/A_1)&sup2;)))</td><td>Discharge coefficient C_d</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="content-section">
+  <h2>Section 1: Modules 1-2 Review</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q1 &mdash; Uncertainty</strong>
+      The efficiency of a heat exchanger is &eta; = Q_out / Q_in where Q_out = 850 &plusmn; 12 W and Q_in = 1000 &plusmn; 8 W. Find &eta; and its uncertainty.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&eta; = 850/1000 = 0.850 (85.0%)</p>
+      <p>&part;&eta;/&part;Q_out = 1/Q_in = 1/1000 = 0.001 &rarr; (0.001&times;12)&sup2; = 0.000144</p>
+      <p>&part;&eta;/&part;Q_in = -Q_out/Q_in&sup2; = -850/10&sup6; = -0.00085 &rarr; (0.00085&times;8)&sup2; = 0.0000046</p>
+      <p>w_&eta; = &radic;(0.000144 + 0.0000046) = &radic;0.0001486 = 0.01219</p>
+      <code class="answer">&eta; = 0.850 &plusmn; 0.012 (1.4% uncertainty)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q2 &mdash; Sensor Selection</strong>
+      You need to measure temperature in a diesel engine exhaust stream at 650&deg;C in a high-vibration environment. Select the best sensor type from: thermistor, Type K thermocouple, Pt100 RTD, or Type J thermocouple. Justify.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Thermistor: max ~150&deg;C. Eliminated. Pt100 RTD: max ~850&deg;C but mechanically fragile in vibration. Type J: max ~750&deg;C, susceptible to oxidation above 550&deg;C. Eliminated at 650&deg;C. Type K: max 1350&deg;C, robust, widely available, excellent vibration tolerance in mineral-insulated (MI) sheathed versions.</p>
+      <code class="answer">Type K thermocouple (MI sheathed). High range, vibration-resistant, excellent at 650&deg;C.</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 2: Module 3 Review</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q3 &mdash; Transfer Function and Stability</strong>
+      A closed-loop system has open-loop G(s) = K/(s(s+2)(s+4)) with unity feedback. Using Routh-Hurwitz, find the range of K for stability.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Closed-loop characteristic equation: 1 + G(s) = 0 &rarr; s(s+2)(s+4) + K = 0</p>
+      <p>s(s&sup2;+6s+8) + K = 0 &rarr; s&sup3; + 6s&sup2; + 8s + K = 0</p>
+      <p>Routh array: Row1: 1, 8 &nbsp; Row2: 6, K &nbsp; Row3: (48-K)/6, 0 &nbsp; Row4: K</p>
+      <p>For stability, all first-column entries positive: K&gt;0 AND (48-K)/6&gt;0 &rarr; K&lt;48</p>
+      <code class="answer">Stable for 0 &lt; K &lt; 48. At K=48: sustained oscillations (marginally stable).</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 3: PID Control (Module 4)</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q4 &mdash; PID Tuning</strong>
+      A plant ultimate gain experiment yields K<sub>u</sub> = 12 and T<sub>u</sub> = 4 s. Calculate PID gains using Ziegler-Nichols ultimate sensitivity method.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>K_p = 0.6&times;K_u = 0.6&times;12 = 7.2</p>
+      <p>T_i = T_u/2 = 4/2 = 2 s &rarr; K_i = K_p/T_i = 7.2/2 = 3.6 s&sup-&#185;</p>
+      <p>T_d = T_u/8 = 4/8 = 0.5 s &rarr; K_d = K_p&times;T_d = 7.2&times;0.5 = 3.6 s</p>
+      <code class="answer">K_p = 7.2, K_i = 3.6 s&sup-&#185;, K_d = 3.6 s</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q5 &mdash; Anti-Windup</strong>
+      Explain what integrator windup is, when it occurs, and one method to prevent it. Use a temperature control example.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Windup: When the heater saturates at 100% power (maximum), the temperature error remains positive. The integral term continues accumulating (winding up) to a very large value. When the setpoint is reached, the large integral forces the controller to maintain full power well past the setpoint, causing severe overshoot. The system then undershoots as the integral finally unwinds.</p>
+      <p>Prevention (clamping): Stop integrating when the controller output is saturated. If u[k] &ge; u_max and e[k] &gt; 0, set I[k] = I[k-1] (do not update integral).</p>
+      <code class="answer">Windup occurs when actuator saturates and error persists. Prevent with clamping: freeze the integrator when the output is at its limit.</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 4: Digital Control and Integration (Module 5)</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q6 &mdash; Discretization</strong>
+      A proportional-only controller C(s) = 5 (gain only, no dynamics) is implemented digitally at T<sub>s</sub> = 0.05 s. What is the discrete difference equation? Is there any difference between Euler and Tustin for a pure gain?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>A pure gain has no dynamics to discretize. C(s) = 5 maps directly to C[k] = 5 for all methods (Euler forward, backward, Tustin all give the same result for a memoryless gain).</p>
+      <p>Discrete equation: u[k] = 5&middot;e[k]</p>
+      <code class="answer">u[k] = 5&middot;e[k]. No difference between methods for pure gain (no s dependence to transform).</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q7 &mdash; Finite State Machine</strong>
+      Design a Moore FSM with states: IDLE, HEATING, COOLING, FAULT. Transitions: IDLE &rarr; HEATING (start command received), HEATING &rarr; IDLE (setpoint reached), HEATING &rarr; FAULT (over-temperature alarm), COOLING &rarr; IDLE (temperature acceptable), FAULT &rarr; IDLE (manual reset). Draw the state transition diagram conceptually and list each state's output.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Moore FSM outputs (by state):</p>
+      <ul>
+        <li>IDLE: Heater=OFF, Cooler=OFF, Alarm=OFF</li>
+        <li>HEATING: Heater=ON, Cooler=OFF, Alarm=OFF</li>
+        <li>COOLING: Heater=OFF, Cooler=ON, Alarm=OFF</li>
+        <li>FAULT: Heater=OFF, Cooler=OFF, Alarm=ON</li>
+      </ul>
+      <p>Missing transition added: HEATING &rarr; COOLING (if temperature overshoots significantly). All states must handle undefined inputs (remain in state or go to FAULT).</p>
+      <code class="answer">4-state Moore machine. Each state drives outputs directly. Transitions driven by sensor thresholds and commands. Implement in C++ with enum + switch-case in timer ISR.</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q8 &mdash; Comprehensive Integration</strong>
+      A team builds a force-controlled gripper. The grip force sensor (strain gauge, quarter-bridge, INA) outputs 0-100 mV for 0-50 N. The controller target is 30 N &plusmn; 0.5 N. The ADC is 12-bit with 3.3 V reference. (a) What is the force resolution in Newtons? (b) Is the control target achievable with this hardware?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) Sensor sensitivity: 100 mV / 50 N = 2 mV/N. ADC step = 3300 mV / 4096 counts = 0.806 mV/count. Force per count = 0.806 mV &divide; 2 mV/N = 0.403 N/count.</p>
+      <p>(b) Resolution = 0.403 N. Target tolerance = &plusmn;0.5 N = 1.0 N range = ~2.5 counts. This is marginally achievable: the ADC resolution (0.40 N) is below the &plusmn;0.5 N tolerance, so the target is achievable if the sensor noise is below 0.5 N (which a good INA and averaging should achieve). A 16-bit ADC would give 0.025 N resolution, which is more comfortable.</p>
+      <code class="answer">(a) Force resolution &asymp; 0.40 N/count. (b) Marginally achievable; ADC resolution is within spec but noise margin is tight. Consider 16-bit ADC or averaging for robust performance.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

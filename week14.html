@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; PID Control Theory</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 14 &mdash; Module 4: Feedback Control</div>
+    <h1>PID Control Theory</h1>
+    <p class="lead">Designing and tuning PID controllers using systematic methods, understanding the physical interpretation of each control action, and addressing practical implementation challenges.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Describe the physical effect of proportional, integral, and derivative control actions on closed-loop response.</li>
+    <li>Derive the closed-loop transfer function for a PID-controlled system and identify its characteristic polynomial.</li>
+    <li>Apply Ziegler-Nichols tuning rules (reaction curve and ultimate sensitivity methods).</li>
+    <li>Apply the ITAE performance criterion for systematic tuning.</li>
+    <li>Explain integrator windup and implement back-calculation anti-windup.</li>
+    <li>Explain derivative kick and derivative filtering with first-order low-pass filter.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. PID Controller Structure</h2>
+  <div class="equation-box">
+    <div class="eq-label">Continuous PID Controller</div>
+    <code>u(t) = K_p &middot; e(t) + K_i &middot; &int;e(t) dt + K_d &middot; de(t)/dt
+
+Where e(t) = r(t) - y(t)  (error = reference - output)
+
+Transfer function (ideal PID):
+  C(s) = K_p + K_i/s + K_d&middot;s = (K_d s&sup2; + K_p s + K_i) / s
+
+Parallel form parameters: K_p, K_i = K_p/T_i, K_d = K_p&middot;T_d</code>
+  </div>
+  <h3>Physical Interpretation of Each Action</h3>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Proportional (K<sub>p</sub>)</h4><p>Responds to current error. Reduces error but cannot eliminate steady-state error (offset) in Type 0 systems. Increasing K<sub>p</sub> speeds response but increases overshoot and can destabilize.</p></div>
+    <div class="concept-card"><h4>Integral (K<sub>i</sub>)</h4><p>Responds to accumulated past error. Eliminates steady-state offset by adding an integrator (raises system type by 1). Can cause slow response and windup. Reduces phase margin.</p></div>
+    <div class="concept-card"><h4>Derivative (K<sub>d</sub>)</h4><p>Responds to rate of change of error (predictive). Reduces overshoot and improves transient response. Amplifies high-frequency noise &mdash; always use with a low-pass filter in practice.</p></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Ziegler-Nichols Tuning</h2>
+  <h3>Method 1: Open-Loop Reaction Curve</h3>
+  <p>Apply a step change to the plant input in open loop. Measure the S-shaped response curve. Fit a first-order plus dead-time (FOPDT) model: gain K, time constant T, dead time L.</p>
+  <div class="equation-box">
+    <div class="eq-label">Z-N Reaction Curve Formulas</div>
+    <code>Model: G(s) = K&middot;e^(-Ls) / (Ts + 1)
+
+Extract from step response: K = &Delta;y/&Delta;u, L = apparent dead time, T = time constant
+
+Z-N Tuning:
+  P only:   K_p = T/(K&middot;L)
+  PI:       K_p = 0.9T/(K&middot;L),  T_i = L/0.3
+  PID:      K_p = 1.2T/(K&middot;L), T_i = 2L, T_d = 0.5L</code>
+  </div>
+
+  <h3>Method 2: Ultimate Sensitivity (Closed-Loop)</h3>
+  <p>Increase K<sub>p</sub> in proportional-only mode until sustained oscillations begin. Record the ultimate gain K<sub>u</sub> and ultimate period T<sub>u</sub>.</p>
+  <div class="equation-box">
+    <div class="eq-label">Z-N Ultimate Sensitivity Formulas</div>
+    <code>PID tuning:
+  K_p = 0.6 &middot; K_u
+  T_i = T_u / 2
+  T_d = T_u / 8</code>
+  </div>
+  <div class="callout callout-warn">
+    <strong>Z-N Tuning Limitations</strong>
+    Ziegler-Nichols rules are a starting point. They typically yield roughly 25% overshoot and are optimized for disturbance rejection rather than setpoint tracking. Manual fine-tuning is almost always required.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Anti-Windup and Derivative Filtering</h2>
+  <h3>Integrator Windup</h3>
+  <p>When the actuator saturates (e.g., motor at max speed), the error persists and the integral term continues to grow (winds up). When the error finally reverses, the large integral must be "unwound" before the controller can respond, causing large overshoot. Anti-windup strategies:</p>
+  <ul>
+    <li><strong>Clamping:</strong> Stop integrating when saturated</li>
+    <li><strong>Back-calculation:</strong> Feed the saturation error back to subtract from the integrator</li>
+    <li><strong>Conditional integration:</strong> Only integrate when the control signal is not saturated</li>
+  </ul>
+  <h3>Derivative Filtering</h3>
+  <p>Ideal derivative D(s) = K<sub>d</sub>&middot;s has infinite gain at high frequency, amplifying sensor noise. A practical derivative uses a first-order filter: D(s) = K<sub>d</sub>&middot;s / (1 + s&middot;T<sub>f</sub>) where T<sub>f</sub> = T<sub>d</sub>/N and N = 5 to 20.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Z-N Tuning</strong>
+      A plant step response gives K = 2.5, T = 8 s, L = 1.5 s. Calculate PID gains using Ziegler-Nichols reaction curve rules.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>K_p = 1.2T/(K&middot;L) = 1.2&times;8/(2.5&times;1.5) = 9.6/3.75 = 2.56</p>
+      <p>T_i = 2L = 2&times;1.5 = 3.0 s &rarr; K_i = K_p/T_i = 2.56/3.0 = 0.853 s&sup-&#185;</p>
+      <p>T_d = 0.5L = 0.5&times;1.5 = 0.75 s &rarr; K_d = K_p&times;T_d = 2.56&times;0.75 = 1.92 s</p>
+      <code class="answer">K_p = 2.56, K_i = 0.853 s&sup-&#185;, K_d = 1.92 s</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Control Action Effects</strong>
+      A temperature control system with P-only control has a steady-state error of 5&deg;C. What change to the controller eliminates the steady-state error and what side effect must be managed?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Adding integral action (PI controller) eliminates steady-state offset by integrating the accumulated error until it reaches zero. The integral action raises the system type by 1, ensuring zero error for step reference inputs.</p>
+      <code class="answer">Add integral action (PI controller). Side effect: integrator windup must be managed with anti-windup logic; phase margin will decrease, potentially increasing overshoot.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

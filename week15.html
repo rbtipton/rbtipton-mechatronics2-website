@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Digital Control &amp; System Integration</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 15 &mdash; Modules 4 &amp; 5: Control &amp; System Integration</div>
+    <h1>Digital Control &amp; System Integration</h1>
+    <p class="lead">Discretizing continuous controllers, implementing interrupt-driven control loops, designing finite state machines, and integrating all course concepts into a complete mechatronic system.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Apply Euler forward, Euler backward, and Tustin (bilinear) methods to discretize a continuous PID controller.</li>
+    <li>Select an appropriate sampling period and explain the sample-and-hold effect on closed-loop stability.</li>
+    <li>Configure a timer interrupt on a microcontroller for a fixed-rate control loop.</li>
+    <li>Design a Moore or Mealy finite state machine for a control mode switching application.</li>
+    <li>Compare I2C, SPI, UART, and CAN bus protocols on throughput, topology, and use case.</li>
+    <li>Describe the complete mechatronic system design process from requirements to documentation.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Discretization of Continuous Controllers</h2>
+  <p>A continuous PID must be converted to a discrete-time difference equation for implementation on a microcontroller. The choice of method affects stability and frequency response of the digital implementation.</p>
+  <div class="equation-box">
+    <div class="eq-label">Discretization Methods (s to z transform)</div>
+    <code>Euler Forward:  s &asymp; (z-1)/T_s        [simple but unstable for large T_s]
+
+Euler Backward: s &asymp; (z-1)/(T_s&middot;z)   [always stable but distorts frequency]
+
+Tustin (Bilinear): s &asymp; (2/T_s)(z-1)/(z+1)  [best frequency preservation]
+
+Discrete PID (Tustin, velocity form):
+u[k] = u[k-1] + K_p(e[k]-e[k-1])
+       + K_i(T_s/2)(e[k]+e[k-1])
+       + K_d(2/T_s)(e[k]-2e[k-1]+e[k-2])  [with filter]</code>
+  </div>
+  <div class="callout callout-tip">
+    <strong>Sampling Period Selection</strong>
+    Rule of thumb: T_s &le; T_d/10 (sample at least 10&times; per derivative time constant). For bandwidth-limited systems: T_s &le; 0.1/&omega;_c. Tustin introduces frequency warping; pre-warp critical frequencies if the Bode shape matters.
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Interrupt-Driven Control Loops</h2>
+  <p>The control loop must execute at a precise, fixed rate. Using <code>delay()</code> in Arduino is not acceptable for real control because it blocks all other code and the rate varies with computation time. Timer interrupts enforce precise execution.</p>
+  <div class="equation-box">
+    <div class="eq-label">Arduino Timer Interrupt (Conceptual)</div>
+    <code>// Configure Timer1 for 100 Hz interrupt (10 ms period)
+void setup() {
+  noInterrupts();
+  TCCR1A = 0; TCCR1B = 0;
+  OCR1A = 156;         // 16 MHz / 1024 / 100 Hz - 1
+  TCCR1B |= (1<<CS12)|(1<<CS10);  // prescaler 1024
+  TIMSK1 |= (1<<OCIE1A);
+  interrupts();
+}
+
+ISR(TIMER1_COMPA_vect) {
+  // Read sensor, compute PID, write output
+  // Keep this ISR short!
+}</code>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Finite State Machines</h2>
+  <p>A finite state machine (FSM) models a system with a discrete set of states, transitions triggered by events, and actions associated with states or transitions.</p>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Moore Machine</h4><p>Output depends only on current state. Simpler to analyze. State transition diagram shows outputs labeled on states.</p></div>
+    <div class="concept-card"><h4>Mealy Machine</h4><p>Output depends on current state AND input. More compact (fewer states). Outputs labeled on transitions.</p></div>
+    <div class="concept-card"><h4>Implementation</h4><p>Use an enum for states, a switch-case for transitions. Update state at fixed intervals or on event. Document all transitions explicitly.</p></div>
+    <div class="concept-card"><h4>Application</h4><p>Control mode switching (idle &rarr; startup &rarr; run &rarr; fault), sequence control, communication protocols, user interface logic.</p></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>4. Communication Protocols Comparison</h2>
+  <table class="eq-table">
+    <thead><tr><th>Protocol</th><th>Topology</th><th>Speed</th><th>Wires</th><th>Best Use</th></tr></thead>
+    <tbody>
+      <tr><td>UART</td><td>Point-to-point</td><td>Up to 1 Mbps</td><td>2 (TX, RX)</td><td>Debugging, GPS, PC communication</td></tr>
+      <tr><td>I2C</td><td>Multi-drop bus</td><td>100 kHz / 400 kHz / 3.4 MHz</td><td>2 (SDA, SCL)</td><td>Short-range sensors, displays (IMUs, EEPROMs)</td></tr>
+      <tr><td>SPI</td><td>Master-slave, full-duplex</td><td>Up to 50 MHz</td><td>4 (MOSI, MISO, SCK, CS)</td><td>High-speed DACs, ADCs, SD cards</td></tr>
+      <tr><td>CAN bus</td><td>Multi-node bus, differential</td><td>Up to 1 Mbps</td><td>2 (CAN-H, CAN-L)</td><td>Automotive, industrial, noisy environments</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="content-section">
+  <h2>5. Complete System Design Process</h2>
+  <ol>
+    <li><strong>Requirements Definition:</strong> Performance specs, environmental constraints, cost, safety, reliability targets</li>
+    <li><strong>System Architecture:</strong> Block diagram of complete signal chain from physical quantity to output</li>
+    <li><strong>Sensor and Actuator Selection:</strong> Range, accuracy, bandwidth, interface compatibility</li>
+    <li><strong>Signal Conditioning Design:</strong> Amplification, filtering, impedance matching</li>
+    <li><strong>Controller Design:</strong> Plant model, stability analysis, gain selection, anti-windup</li>
+    <li><strong>Embedded Implementation:</strong> Interrupt structure, state machine, communication</li>
+    <li><strong>Integration and Test:</strong> Subsystem testing, then system-level verification against requirements</li>
+    <li><strong>Documentation:</strong> Calibration records, uncertainty analysis, test data, user guide</li>
+  </ol>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Discrete PID</strong>
+      A continuous PI controller has K<sub>p</sub> = 3.0 and K<sub>i</sub> = 0.5 s&sup-&#185;. Discretize the integral term using the Tustin method with T<sub>s</sub> = 0.1 s. Write the discrete difference equation for the integral output.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Tustin discretization of integrator 1/s &rarr; T_s(z+1)/(2(z-1)):</p>
+      <p>Integral output: I[k] = I[k-1] + (K_i &middot; T_s/2)(e[k] + e[k-1])</p>
+      <p>= I[k-1] + (0.5 &times; 0.1/2)(e[k] + e[k-1]) = I[k-1] + 0.025(e[k] + e[k-1])</p>
+      <p>Total: u[k] = K_p&middot;e[k] + I[k] = 3.0&middot;e[k] + I[k-1] + 0.025(e[k] + e[k-1])</p>
+      <code class="answer">I[k] = I[k-1] + 0.025(e[k] + e[k-1]);  u[k] = 3.0&middot;e[k] + I[k]</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Protocol Selection</strong>
+      You are designing an IMU data logger that must read a 6-axis IMU at 1 kHz and transmit data to a laptop for logging. Which protocol connects the IMU to the microcontroller, and which connects the microcontroller to the laptop? Justify.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>IMU to microcontroller: SPI is preferred at 1 kHz because it has higher speed than I2C and full-duplex operation. Most modern IMU ICs (e.g., ICM-42688) support SPI at speeds up to 24 MHz, easily handling 1 kHz reads of 12 bytes.</p>
+      <p>Microcontroller to laptop: UART (USB-UART bridge). Standard for debug and logging. At 115200 baud this transmits ~11,000 bytes/s, which comfortably handles 12 bytes per read &times; 1000 Hz = 12,000 bytes/s &mdash; marginal. Use 921600 baud or pack multiple reads per transmission.</p>
+      <code class="answer">IMU to MCU: SPI (high speed, low latency). MCU to laptop: UART at high baud rate (921600) or USB CDC.</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

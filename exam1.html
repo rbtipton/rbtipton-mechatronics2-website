@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Midterm 1 Study Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Midterm Exam 1 &mdash; Week 8 &nbsp;|&nbsp; Modules 1&ndash;2</div>
+    <h1>Midterm 1 Study Guide</h1>
+    <p class="lead">Comprehensive review of Modules 1 and 2: measurement science, statistics, uncertainty, signal conditioning, active filters, DAQ, and sensor systems (Weeks 1-7).</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Exam Coverage</h2>
+  <ul>
+    <li>Module 1: Measurement performance metrics, statistical analysis, Kline-McClintock uncertainty, calibration, instrumentation amplifiers, Wheatstone bridges, active filters, and DAQ / Nyquist.</li>
+    <li>Module 2 (through Week 7): Strain gauges, rosette configurations, load cells, thermocouples with CJC, RTDs (Callendar-Van Dusen), thermistors (Steinhart-Hart), and radiation pyrometers.</li>
+    <li>Exam Format: Closed book, one 8.5 x 11&rdquo; hand-written formula card permitted. Scientific calculator required.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>Section 1: Measurement System Performance</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q1 &mdash; Conceptual</strong>
+      Define accuracy and precision. An instrument always reads 5% above the true value but returns the same reading each time. Is it accurate? Is it precise?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Accuracy: closeness to true value. Precision: repeatability (consistency) of readings.</p>
+      <p>The instrument is NOT accurate (systematic 5% bias error). It IS precise (same reading each time = high repeatability). This is a classic example of a precise but inaccurate instrument.</p>
+      <code class="answer">Not accurate (5% bias). Highly precise (zero scatter). Can be corrected by calibration.</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q2 &mdash; ADC Resolution</strong>
+      A 16-bit ADC has a &plusmn;10 V full-scale range. What is the voltage per count (step size)? What is the RMS quantization noise?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Full-scale range = 20 V. Step size = 20 / 2&sup1;&sup6; = 20 / 65536 &asymp; 0.3052 mV/count</p>
+      <p>RMS quantization noise = step / &radic;12 = 0.3052 / 3.464 &asymp; 0.0881 mV</p>
+      <code class="answer">Step size = 0.305 mV/count; RMS noise = 0.088 mV</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 2: Statistics and Uncertainty</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q3 &mdash; Statistics</strong>
+      Six measurements of a 50.00 N reference force: 49.82, 50.11, 49.95, 50.03, 49.88, 50.21 N. Compute: (a) mean, (b) standard deviation, (c) 95% CI using t<sub>0.025,5</sub> = 2.571.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) Mean = (49.82+50.11+49.95+50.03+49.88+50.21)/6 = 300.00/6 = 50.00 N</p>
+      <p>(b) Deviations: -0.18, +0.11, -0.05, +0.03, -0.12, +0.21. Sq: 0.0324, 0.0121, 0.0025, 0.0009, 0.0144, 0.0441. Sum = 0.1064. s&sup2; = 0.1064/5 = 0.02128. s = 0.1459 N.</p>
+      <p>(c) CI = 50.00 &plusmn; 2.571 &times; (0.1459/&radic;6) = 50.00 &plusmn; 2.571 &times; 0.05958 = 50.00 &plusmn; 0.153 N</p>
+      <code class="answer">Mean = 50.00 N, s = 0.146 N, 95% CI: [49.85, 50.15] N</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q4 &mdash; Kline-McClintock</strong>
+      Power dissipated: P = I&sup2;&middot;R. Current I = 3.00 &plusmn; 0.05 A, Resistance R = 10.0 &plusmn; 0.2 &Omega;. Find P and w<sub>P</sub>.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>P = (3.00)&sup2; &times; 10.0 = 90.0 W</p>
+      <p>&part;P/&part;I = 2IR = 2(3.00)(10.0) = 60.0 &rarr; (60.0 &times; 0.05)&sup2; = 9.0</p>
+      <p>&part;P/&part;R = I&sup2; = 9.00 &rarr; (9.00 &times; 0.2)&sup2; = 3.24</p>
+      <p>w_P = &radic;(9.0 + 3.24) = &radic;12.24 &asymp; 3.50 W</p>
+      <code class="answer">P = 90.0 &plusmn; 3.5 W (3.9% uncertainty)</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 3: Signal Conditioning and Filters</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q5 &mdash; INA Gain</strong>
+      An INA129 has R = 25 k&Omega;. Calculate R<sub>G</sub> needed for a gain of 500.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>A = 1 + 2R/R_G &rarr; R_G = 2&times;25000/(500-1) = 50000/499 &asymp; 100.2 &Omega;</p>
+      <code class="answer">R_G &asymp; 100 &Omega; (use 100 &Omega; standard value)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q6 &mdash; Wheatstone Bridge</strong>
+      A full-bridge strain gauge circuit has V<sub>ex</sub> = 10 V, G<sub>f</sub> = 2.1, and an applied strain &epsilon; = 1200 &micro;&epsilon;. Two gauges in tension, two in compression. Calculate V<sub>out</sub>.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Full-bridge with arms in tension (+&epsilon;) and compression (-&epsilon;) gives 4&times; the quarter-bridge output:</p>
+      <p>V_out = V_ex &times; G_f &times; &epsilon; = 10 &times; 2.1 &times; 1200&times;10&sup-&#8310; = 10 &times; 0.00252 = 0.0252 V</p>
+      <code class="answer">V_out = 25.2 mV</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q7 &mdash; Aliasing</strong>
+      A vibration signal contains frequencies up to 500 Hz. A DAQ system samples at 800 Hz. (a) Does aliasing occur? (b) At what frequency does the 500 Hz component alias?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) Nyquist = 800/2 = 400 Hz. Signal has 500 Hz component above 400 Hz. Yes, aliasing occurs.</p>
+      <p>(b) Alias frequency = |f_s - f_signal| = |800 - 500| = 300 Hz. The 500 Hz component appears as 300 Hz in the digitized data.</p>
+      <code class="answer">(a) Yes, aliasing occurs. (b) 500 Hz aliases to 300 Hz. Must sample at &ge;1000 Hz with anti-aliasing filter.</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 4: Sensor Systems</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q8 &mdash; Thermocouple</strong>
+      A Type K thermocouple reads 12.207 mV at its terminals. The cold junction is at 20&deg;C, which generates 0.798 mV (Type K, 0&deg;C reference). Using the linear approximation 41 &micro;V/&deg;C, find the measurement junction temperature.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>V_corrected = 12.207 + 0.798 = 13.005 mV</p>
+      <p>T &asymp; 13.005 mV / 0.041 mV/&deg;C &asymp; 317.2&deg;C</p>
+      <code class="answer">T &asymp; 317&deg;C</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q9 &mdash; Pt100 RTD</strong>
+      A Pt100 RTD reads 119.40 &Omega;. Using the linear approximation R = 100(1 + 0.00385T), find the temperature. What connection method eliminates lead resistance error?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>119.40 = 100(1 + 0.00385&middot;T) &rarr; 1.1940 = 1 + 0.00385T &rarr; T = 0.194/0.00385 = 50.4&deg;C</p>
+      <code class="answer">T &asymp; 50.4&deg;C. Use a 4-wire (Kelvin) connection to eliminate lead resistance error.</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q10 &mdash; FFT Interpretation</strong>
+      True or False: A rectangular window applied to an FFT gives better amplitude accuracy than a Hanning window. Explain.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>FALSE. The rectangular window has the worst spectral leakage. Unless the signal frequency falls exactly on an FFT bin (which requires the signal period to divide evenly into the record length), the rectangular window causes severe leakage that distorts amplitude measurements. The Hanning window greatly reduces leakage at a modest cost in frequency resolution. The flat-top window (not rectangular) gives the best amplitude accuracy.</p>
+      <code class="answer">False. Rectangular window has worst leakage &rarr; poor amplitude accuracy for general signals. Use Hanning (general) or flat-top (calibration).</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

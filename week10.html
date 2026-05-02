@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Inertial &amp; Vision-Based Sensing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 10 &mdash; Module 2: Advanced Sensor Systems</div>
+    <h1>Inertial &amp; Vision-Based Sensing</h1>
+    <p class="lead">MEMS inertial sensors, IMU architecture, sensor fusion algorithms, and the fundamentals of machine vision for position measurement.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Describe the operating principle of a MEMS accelerometer and identify its key noise specifications.</li>
+    <li>Explain how a MEMS gyroscope uses the Coriolis effect to measure angular rate.</li>
+    <li>Interpret IMU specifications: bias instability, angle random walk (ARW), velocity random walk (VRW).</li>
+    <li>Implement a complementary filter to fuse accelerometer and gyroscope data for attitude estimation.</li>
+    <li>Apply pixel-to-physical mapping for camera-based position measurement.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. MEMS Accelerometer</h2>
+  <p>A MEMS accelerometer contains a proof mass suspended by springs. Applied acceleration displaces the mass, and the displacement is measured capacitively. The spring-mass system has a natural frequency; signals below this frequency are faithfully measured, while the device also measures gravity (DC component).</p>
+  <div class="equation-box">
+    <div class="eq-label">Key Accelerometer Specs</div>
+    <code>Sensitivity:       e.g., 300 mV/g or 1 LSB/mg
+Full-scale range:  &plusmn;2g, &plusmn;4g, &plusmn;8g, &plusmn;16g (selectable)
+Zero-g offset:     DC bias at zero acceleration
+Noise density:     &micro;g/&radic;Hz (lower = better)
+Cross-axis sensitivity: coupling between axes (&lt;2% typical)</code>
+  </div>
+  <p>Accelerometers measure specific force: the sum of kinetic acceleration and gravity. At rest, a flat accelerometer reads +1g on the vertical axis. To isolate kinetic acceleration, gravity must be subtracted using orientation knowledge.</p>
+</div>
+
+<div class="content-section">
+  <h2>2. MEMS Gyroscope</h2>
+  <p>A MEMS gyroscope uses the Coriolis effect: a vibrating proof mass experiences a force perpendicular to both its vibration direction and the rotation axis. This Coriolis force is proportional to angular rate and is measured capacitively.</p>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Angular Rate Output</h4><p>Output in &deg;/s (or rad/s). Integrate once to get angle. Integration accumulates bias error over time (gyroscope drift).</p></div>
+    <div class="concept-card"><h4>Bias Instability</h4><p>The floor of the bias error. Cannot be calibrated out over long periods. Expressed in &deg;/hr. Key long-term accuracy spec.</p></div>
+    <div class="concept-card"><h4>Angle Random Walk</h4><p>Noise-induced angular error that grows as &radic;time. Expressed in &deg;/&radic;hr. Dominates short-term accuracy.</p></div>
+    <div class="concept-card"><h4>Scale Factor Error</h4><p>Gain error in the rate-to-output relationship. Creates proportional error at high rotation rates. Calibrated at factory.</p></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>3. Sensor Fusion: Complementary Filter</h2>
+  <p>Accelerometers give absolute orientation (gravity reference) but are noisy and measure all accelerations. Gyroscopes give smooth, fast rate measurements but drift over time. A complementary filter combines the best of both:</p>
+  <div class="equation-box">
+    <div class="eq-label">Complementary Filter (Pitch Angle)</div>
+    <code>&theta;[k] = &alpha; &middot; (&theta;[k-1] + &omega;_gyro &middot; dt) + (1 &minus; &alpha;) &middot; &theta;_accel
+
+where:
+  &alpha; = high-pass weight (typically 0.95 to 0.99)
+  &omega;_gyro = gyroscope angular rate (rad/s)
+  dt = sample period
+  &theta;_accel = arctan(a_y / a_z)  (from accelerometer)
+  &alpha; acts as HPF on gyro; (1-&alpha;) acts as LPF on accelerometer</code>
+  </div>
+  <div class="callout callout-tip">
+    <strong>Choosing Alpha (&alpha;)</strong>
+    High &alpha; (e.g., 0.99) trusts the gyroscope more &mdash; smooth but slow to correct drift. Low &alpha; (e.g., 0.90) trusts the accelerometer more &mdash; faster correction but more sensitive to vibration. The complementary filter time constant: &tau; = &alpha;&middot;dt / (1-&alpha;).
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>4. Camera Fundamentals for Machine Vision</h2>
+  <p>For position measurement using a camera, the pixel-to-physical mapping converts pixel coordinates to real-world coordinates:</p>
+  <div class="equation-box">
+    <div class="eq-label">Pixel-to-Physical Mapping</div>
+    <code>Physical size per pixel = (physical field of view width) / (image width in pixels)
+
+Example: 200 mm FOV, 1920 pixel width:
+  Scale = 200 / 1920 = 0.1042 mm/pixel
+
+Object position = (pixel_x - image_center_x) &times; scale</code>
+  </div>
+  <p>Calibration using a known reference target (checkerboard) is required to determine pixel scale, lens distortion coefficients, and camera-to-world transformation. Without calibration, position errors from lens distortion can be several percent of the field of view.</p>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Complementary Filter</strong>
+      At time k-1, the estimated pitch angle is 10.0&deg;. The gyroscope reads &omega; = 5.0 &deg;/s, dt = 0.01 s, and the accelerometer gives &theta;_accel = 10.6&deg;. Using &alpha; = 0.98, compute the new estimated pitch angle at time k.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Gyro integrated: &theta;_prev + &omega;&middot;dt = 10.0 + 5.0&times;0.01 = 10.0 + 0.05 = 10.05&deg;</p>
+      <p>&theta;[k] = 0.98 &times; 10.05 + 0.02 &times; 10.6 = 9.849 + 0.212 = 10.061&deg;</p>
+      <code class="answer">&theta;[k] &asymp; 10.06&deg;</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; MEMS Noise</strong>
+      A gyroscope has an angle random walk (ARW) of 0.1 &deg;/&radic;hr. After 30 minutes of integration with no corrections, what is the expected 1-sigma attitude error?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>ARW = 0.1 &deg;/&radic;hr. Time = 0.5 hr. Error = ARW &times; &radic;t = 0.1 &times; &radic;0.5 = 0.1 &times; 0.707 = 0.0707&deg;</p>
+      <code class="answer">1-sigma error &asymp; 0.071&deg; (after 30 min with no corrections)</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

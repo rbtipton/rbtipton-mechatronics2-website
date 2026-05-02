@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Midterm 2 Study Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Midterm Exam 2 &mdash; Week 14 &nbsp;|&nbsp; Module 3</div>
+    <h1>Midterm 2 Study Guide</h1>
+    <p class="lead">Comprehensive review of Module 3: mathematical modeling, Laplace transforms, block diagrams, first- and second-order response, stability, and Bode plots (Weeks 11-13).</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Exam Coverage</h2>
+  <ul>
+    <li>Differential equation models for mechanical, electrical, thermal, and fluid systems using physical analogies.</li>
+    <li>Laplace transform properties, transfer function derivation, and block diagram reduction.</li>
+    <li>First-order step response (time constant, rise time) and second-order metrics (overshoot, settling time, damped natural frequency).</li>
+    <li>Poles, zeros, BIBO stability, Routh-Hurwitz criterion, steady-state error, and system type.</li>
+    <li>Bode plot construction, gain margin, phase margin, and experimental system identification.</li>
+    <li>Exam Format: Closed book, one 8.5 x 11&rdquo; hand-written formula card. Scientific calculator required.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>Section 1: Transfer Functions and Laplace</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q1</strong>
+      A parallel RLC circuit has R = 1000 &Omega;, L = 0.1 H, C = 10 &micro;F. Derive the transfer function V_out(s) / I_in(s) where V_out is the voltage across the parallel combination.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Parallel impedances: 1/Z_total = 1/R + 1/(sL) + sC</p>
+      <p>Z_total = V/I = 1/(1/R + 1/(sL) + sC) = sL/(s&sup2;LC + sL/R + 1)</p>
+      <p>= (L/C) &middot; s / (s&sup2; + s/(RC) + 1/(LC))</p>
+      <p>= (0.1/10&times;10&sup-&#8310;) &middot; s / (s&sup2; + 100s + 10&sup6;) = 10000s / (s&sup2; + 100s + 10&sup6;)</p>
+      <code class="answer">G(s) = 10000s / (s&sup2; + 100s + 10&sup6;)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q2</strong>
+      What is the final value (steady-state) of the step response of G(s) = 6 / (s&sup2; + 5s + 6)?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Y(s) = G(s)/s. Final value = lim_{s&rarr;0} s&middot;G(s)/s = G(0) = 6/(0+0+6) = 1.</p>
+      <code class="answer">Steady-state value = 1 (DC gain = 1)</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 2: First and Second-Order Response</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q3</strong>
+      A first-order system has time constant &tau; = 3 s and DC gain K = 4. A unit step is applied at t = 0. At what time does the output reach 2.0?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>y(t) = K(1-e^(-t/&tau;)) = 4(1-e^(-t/3)). Set equal to 2.0:</p>
+      <p>2.0 = 4(1-e^(-t/3)) &rarr; 0.5 = 1 - e^(-t/3) &rarr; e^(-t/3) = 0.5 &rarr; -t/3 = ln(0.5) = -0.693</p>
+      <p>t = 3&times;0.693 = 2.079 s</p>
+      <code class="answer">t = 2.08 s (note: 50% of final value at t = &tau;&middot;ln2)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q4</strong>
+      A second-order system exhibits 40% overshoot in its step response. Calculate the damping ratio &zeta; and the phase margin estimate.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&zeta; = -ln(OS/100) / &radic;(&pi;&sup2; + [ln(OS/100)]&sup2;) = -ln(0.40) / &radic;(&pi;&sup2; + [ln(0.40)]&sup2;)</p>
+      <p>= 0.9163 / &radic;(9.870 + 0.8396) = 0.9163 / &radic;10.710 = 0.9163 / 3.273 = 0.280</p>
+      <p>PM &asymp; 100&zeta; = 28&deg;</p>
+      <code class="answer">&zeta; &asymp; 0.28; PM &asymp; 28&deg; (lightly damped, close to instability)</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q5</strong>
+      A system has &omega;<sub>n</sub> = 5 rad/s and &zeta; = 0.7. Find: (a) settling time (2%), (b) peak time, (c) percent overshoot.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) t_s = 4/(&zeta;&omega;_n) = 4/(0.7&times;5) = 4/3.5 = 1.14 s</p>
+      <p>(b) &omega;_d = &omega;_n&radic;(1-&zeta;&sup2;) = 5&radic;(1-0.49) = 5&radic;0.51 = 5&times;0.714 = 3.57 rad/s. t_p = &pi;/&omega;_d = &pi;/3.57 = 0.880 s</p>
+      <p>(c) %OS = e^(-&pi;&times;0.7/&radic;(1-0.49)) &times; 100 = e^(-2.199/0.714) &times; 100 = e^(-3.081) &times; 100 = 4.6%</p>
+      <code class="answer">t_s = 1.14 s, t_p = 0.88 s, %OS = 4.6%</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 3: Stability and Steady-State Error</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q6 &mdash; Routh-Hurwitz</strong>
+      Determine stability for characteristic equation: s&sup4; + 2s&sup3; + 3s&sup2; + 4s + 5 = 0.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Row 1: 1, 3, 5 &nbsp;&nbsp; Row 2: 2, 4, 0</p>
+      <p>Row 3, c1: (2&times;3 - 1&times;4)/2 = (6-4)/2 = 1.0 &nbsp;&nbsp; c2: (2&times;5 - 1&times;0)/2 = 5</p>
+      <p>Row 4, c1: (1.0&times;4 - 2&times;5)/1.0 = (4-10)/1 = -6</p>
+      <p>Row 5, c1: (-6&times;5 - 1.0&times;0)/(-6) = 5</p>
+      <p>First column: 1, 2, 1, -6, 5. Sign changes: + to + to + to - (1 change) to + (1 change) = 2 sign changes = 2 RHP poles.</p>
+      <code class="answer">UNSTABLE. Two sign changes &rarr; two right-half-plane poles.</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q7 &mdash; Steady-State Error</strong>
+      A unity-feedback system has open-loop transfer function G(s) = 10 / (s(s+5)). Find: (a) system type, (b) steady-state error for a unit step input, (c) steady-state error for a unit ramp input.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(a) One pole at s=0 &rarr; Type 1 system.</p>
+      <p>(b) Type 1: zero steady-state error for step input. e_ss(step) = 0.</p>
+      <p>(c) K_v = lim_{s&rarr;0} s&middot;G(s) = lim_{s&rarr;0} s&middot;10/(s(s+5)) = 10/5 = 2. e_ss(ramp) = 1/K_v = 1/2 = 0.5</p>
+      <code class="answer">Type 1; e_ss(step) = 0; e_ss(ramp) = 0.5</code>
+    </div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>Section 4: Bode Plots and System ID</h2>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q8 &mdash; Bode Plot</strong>
+      For G(s) = 50 / (s(s/10 + 1)(s/100 + 1)), find the low-frequency magnitude in dB at &omega; = 1 rad/s using asymptotic approximation.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>At low frequency (&omega; &lt; 10), the two poles at 10 and 100 are not yet active. Only gain 50 and integrator 1/s contribute.</p>
+      <p>|G(j1)| &asymp; 50/1 = 50. Magnitude in dB = 20&middot;log(50) = 20&times;1.699 = 33.98 dB &asymp; 34 dB</p>
+      <code class="answer">|G(j1)| &asymp; 34 dB</code>
+    </div>
+  </div>
+
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Q9 &mdash; System Identification from Step Response</strong>
+      A measured step response has 18% overshoot and reaches its first peak at 0.8 s. Find &zeta;, &omega;<sub>d</sub>, and &omega;<sub>n</sub>.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>&zeta; = -ln(0.18) / &radic;(&pi;&sup2; + [ln(0.18)]&sup2;) = 1.715 / &radic;(9.870 + 2.941) = 1.715 / &radic;12.811 = 1.715 / 3.579 = 0.479</p>
+      <p>&omega;_d = &pi; / t_p = &pi; / 0.8 = 3.927 rad/s</p>
+      <p>&omega;_n = &omega;_d / &radic;(1-&zeta;&sup2;) = 3.927 / &radic;(1-0.230) = 3.927 / 0.877 = 4.48 rad/s</p>
+      <code class="answer">&zeta; = 0.479, &omega;_d = 3.93 rad/s, &omega;_n = 4.48 rad/s</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>

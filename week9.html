@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGR 3171 &mdash; Flow &amp; Displacement Measurement</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-brand">
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-title">Mechatronics 2</span>
+    </div>
+    <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <a class="back-link" href="index.html">Back to Course Hub</a>
+    <div class="week-label">Week 9 &mdash; Module 2: Advanced Sensor Systems</div>
+    <h1>Flow &amp; Displacement Measurement</h1>
+    <p class="lead">Principles and signal chains for flow measurement and precision displacement sensing, from differential pressure meters to LVDTs and encoder decoding.</p>
+  </div>
+</section>
+<div class="content-container">
+
+<div class="objectives-box">
+  <h2>Learning Objectives</h2>
+  <ul>
+    <li>Apply the Bernoulli equation to derive flow from differential pressure across a restriction.</li>
+    <li>Compare operating principles of turbine, vortex, electromagnetic, Coriolis, and ultrasonic flow meters.</li>
+    <li>Decode quadrature encoder signals to determine position and velocity.</li>
+    <li>Explain LVDT operating principle and advantages for linear displacement measurement.</li>
+    <li>Select an appropriate position sensor for a given accuracy, range, and environment requirement.</li>
+  </ul>
+</div>
+
+<div class="content-section">
+  <h2>1. Differential Pressure Flow Meters</h2>
+  <p>Applying a restriction (orifice, venturi, nozzle) in a pipe creates a pressure drop proportional to the square of the flow velocity. Combining Bernoulli's equation with continuity gives the volumetric flow rate.</p>
+  <div class="equation-box">
+    <div class="eq-label">Orifice / Venturi Flow Equation</div>
+    <code>Q = C_d &middot; A_2 &middot; &radic;(2&middot;&Delta;P / (&rho; &middot; (1 - (A_2/A_1)&sup2;)))
+
+where:
+  Q   = volumetric flow rate (m&sup3;/s)
+  C_d = discharge coefficient (0.6 to 0.99)
+  A_2 = throat/orifice area (m&sup2;)
+  A_1 = pipe area (m&sup2;)
+  &Delta;P = differential pressure (Pa)
+  &rho;   = fluid density (kg/m&sup3;)</code>
+  </div>
+  <div class="callout callout-warn">
+    <strong>Nonlinear Relationship</strong>
+    Flow rate is proportional to the square root of &Delta;P. This makes differential pressure meters inherently nonlinear. A 2:1 flow turndown corresponds to a 4:1 pressure range, requiring high-accuracy low-pressure sensors at low flows.
+  </div>
+  <h3>Other Flow Meter Types</h3>
+  <div class="concept-grid">
+    <div class="concept-card"><h4>Turbine Flow Meter</h4><p>Rotating blades; frequency proportional to flow velocity. High accuracy, good rangeability. Moving parts limit life in dirty flows.</p></div>
+    <div class="concept-card"><h4>Vortex Shedding</h4><p>Vortices shed from a bluff body at frequency &prop; velocity (Strouhal number). No moving parts. Good for gas and steam.</p></div>
+    <div class="concept-card"><h4>Electromagnetic</h4><p>Faraday induction: V &prop; v for conductive fluids. No moving parts, no pressure drop, excellent for slurries. Requires conductive fluid.</p></div>
+    <div class="concept-card"><h4>Coriolis</h4><p>Measures mass flow directly via Coriolis-induced tube twist. Most accurate technology (&lt;0.1%). High cost. Also measures density.</p></div>
+    <div class="concept-card"><h4>Ultrasonic (Transit-Time)</h4><p>Speed of sound difference upstream vs. downstream &prop; flow velocity. Non-invasive clamp-on version possible. Requires clean, bubble-free fluid.</p></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <h2>2. Rotary Encoders</h2>
+  <p>Incremental encoders output pulses per revolution (PPR) on two quadrature channels (A and B, 90&deg; apart). Quadrature decoding provides 4&times; resolution and direction sensing.</p>
+  <div class="equation-box">
+    <div class="eq-label">Encoder Calculations</div>
+    <code>Angular resolution (quadrature): &theta;_res = 360&deg; / (4 &times; PPR)
+
+Velocity (from pulse period T_p):
+  &omega; = 2&pi; / (4 &times; PPR &times; T_p)   [rad/s]
+
+Absolute encoder: Gray code output; no initialization required.
+  Multi-turn: extends range with additional revolution counter.</code>
+  </div>
+  <p>Direction: A leads B &rarr; clockwise; B leads A &rarr; counterclockwise. The index pulse (Z channel) provides one pulse per revolution for absolute position reference.</p>
+</div>
+
+<div class="content-section">
+  <h2>3. Linear Variable Differential Transformer (LVDT)</h2>
+  <p>An LVDT uses electromagnetic induction to convert linear displacement to an AC voltage. A movable ferromagnetic core inside a coil assembly (one primary, two secondary coils) produces a differential output proportional to core position.</p>
+  <ul>
+    <li>Truly frictionless and contactless &mdash; excellent for high-cycle fatigue testing</li>
+    <li>Operates under extreme temperature, pressure, and radiation environments</li>
+    <li>Requires AC excitation (typically 1-10 kHz) and a phase-sensitive demodulator to recover the DC position signal</li>
+    <li>Null position (zero output) at mechanical center; polarity indicates direction</li>
+  </ul>
+</div>
+
+<div class="problems-section">
+  <h2>Practice Problems</h2>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 1 &mdash; Encoder Resolution</strong>
+      A 1000 PPR incremental encoder is used with quadrature decoding on a motor shaft. What is the angular resolution in degrees? If the motor runs at 1200 RPM, what is the pulse frequency on each channel?
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Angular resolution = 360&deg; / (4 &times; 1000) = 360 / 4000 = 0.09&deg;</p>
+      <p>Pulse frequency per channel = 1000 PPR &times; 1200 RPM / 60 s/min = 1000 &times; 20 = 20,000 Hz = 20 kHz</p>
+      <code class="answer">Resolution = 0.09&deg;; Pulse frequency = 20 kHz per channel</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 2 &mdash; Orifice Meter</strong>
+      Water (&rho; = 1000 kg/m&sup3;) flows through an orifice plate. The pipe diameter is 50 mm (A<sub>1</sub> = 1.963&times;10&sup-&#8323; m&sup2;), the orifice diameter is 25 mm (A<sub>2</sub> = 4.909&times;10&sup-&#8308; m&sup2;), C<sub>d</sub> = 0.61, and &Delta;P = 5000 Pa. Calculate Q.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>(A_2/A_1)&sup2; = (4.909&times;10&sup-&#8308; / 1.963&times;10&sup-&#8323;)&sup2; = (0.25)&sup2; = 0.0625</p>
+      <p>Q = 0.61 &times; 4.909&times;10&sup-&#8308; &times; &radic;(2 &times; 5000 / (1000 &times; (1 - 0.0625)))</p>
+      <p>= 0.61 &times; 4.909&times;10&sup-&#8308; &times; &radic;(10000 / 937.5) = 0.61 &times; 4.909&times;10&sup-&#8308; &times; &radic;10.667</p>
+      <p>= 0.61 &times; 4.909&times;10&sup-&#8308; &times; 3.266 = 9.77&times;10&sup-&#8308; m&sup3;/s</p>
+      <code class="answer">Q &asymp; 9.77 &times; 10&sup-&#8308; m&sup3;/s &asymp; 0.977 L/s</code>
+    </div>
+  </div>
+</div>
+
+</div>
+<footer>
+  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+</footer>
+<script>
+  document.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+    });
+  });
+</script>
+</body>
+</html>
