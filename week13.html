@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEGR 3171 &mdash; Frequency Response &amp; System Identification</title>
+  <title>MEGR 3171 Study Guide: Week 13</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="site-brand">
-      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte &nbsp;|&nbsp; Spring 2027</span>
       <span class="course-title">Mechatronics 2</span>
     </div>
     <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
@@ -19,9 +19,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <a class="back-link" href="index.html">Back to Course Hub</a>
-    <div class="week-label">Week 13 &mdash; Module 3: Dynamic System Modeling &amp; Analysis</div>
-    <h1>Frequency Response &amp; System Identification</h1>
-    <p class="lead">Constructing and interpreting Bode plots, assessing stability margins, and extracting system parameters from experimental step and frequency response data.</p>
+    <div class="week-label">Week 13 &middot; Module 5: Digital Control and Integration &middot; Mon Apr 12 and Wed Apr 14</div>
+    <h1>Safety, Risk Assessment, FMEA and Reliability</h1>
+    <p class="lead">Make your project safe and dependable before demonstration day: assess risk, run an FMEA, size the watchdog, and plan the last three weeks.</p>
   </div>
 </section>
 <div class="content-container">
@@ -29,123 +29,100 @@
 <div class="objectives-box">
   <h2>Learning Objectives</h2>
   <ul>
-    <li>Construct a Bode magnitude and phase plot by hand using asymptotic approximations.</li>
-    <li>Define and calculate gain margin and phase margin from the Bode plot.</li>
-    <li>Relate damping ratio to resonance peak magnification in second-order systems.</li>
-    <li>Extract time constant, natural frequency, and damping ratio from step response data.</li>
-    <li>Describe swept-sine and random noise excitation methods for frequency response measurement.</li>
+    <li>Score hazards and choose controls.</li><li>Compute and rank RPNs and apply the severity rule.</li><li>Size a watchdog timeout from stopping distance.</li><li>Compute series and parallel reliability and MTBF.</li>
   </ul>
 </div>
 
+<div class="callout callout-info">
+  <strong>This week in class</strong>
+  Mon Apr 12: Safety, risk assessment and FMEA. Wed Apr 14: Reliability and project management. Full schedule, readings and due dates: <a href="https://rbtipton.github.io/mechatronics2-course-guides/week13.html" target="_blank">Weekly Guide, Week 13</a>.
+</div>
+
 <div class="content-section">
-  <h2>1. Bode Plot Construction</h2>
-  <p>A Bode plot displays the sinusoidal transfer function magnitude (in dB) and phase (in degrees) as functions of log frequency. Asymptotic approximations allow hand construction from pole-zero locations.</p>
+  <h2>1. Risk and FMEA</h2>
+  <p>Assess risk, reduce it with the hierarchy of controls (eliminate, substitute, engineer, administer, protect), and use FMEA to rank failure modes. High severity is acted on regardless of RPN.</p>
   <div class="equation-box">
-    <div class="eq-label">Bode Plot Building Blocks</div>
-    <code>Gain K:     magnitude = 20&middot;log_10|K| dB (flat line), phase = 0&deg; (or 180&deg; if K&lt;0)
-
-Integrator 1/s:  magnitude slope -20 dB/decade, phase = -90&deg; (constant)
-
-Simple pole at s = -a:  G(s) = 1/(s/a + 1)
-  Below &omega; = a:   0 dB, 0&deg;
-  Above &omega; = a:   -20 dB/decade, approaches -90&deg;
-  At &omega; = a:      asymptotic approx -3 dB error, -45&deg; exact
-
-Simple zero at s = -a:  G(s) = (s/a + 1)
-  Below &omega; = a:   0 dB, 0&deg;
-  Above &omega; = a:   +20 dB/decade, approaches +90&deg;
-
-Second-order pair:  G(s) = &omega;_n&sup2;/(s&sup2;+2&zeta;&omega;_n s+&omega;_n&sup2;)
-  Below &omega;_n:    0 dB, 0&deg;
-  Above &omega;_n:    -40 dB/decade, approaches -180&deg;
-  At &omega;_n:       peak of 1/(2&zeta;) = -20&middot;log(2&zeta;) dB (for underdamped)</code>
+    <div class="eq-label">Scores</div>
+    <code>Risk = S × L (1 to 25): 1 to 4 low, 5 to 9 medium, 10+ high
+RPN = S × O × D (1 to 1000); D is LOW when detection is easy
+S ≥ 9: act regardless of RPN
+Fault tree: OR P ≈ P₁ + P₂ ; AND P = P₁·P₂</code>
   </div>
 </div>
 
 <div class="content-section">
-  <h2>2. Gain Margin and Phase Margin</h2>
-  <div class="concept-grid">
-    <div class="concept-card">
-      <h4>Phase Crossover Frequency (&omega;<sub>pc</sub>)</h4>
-      <p>Frequency where open-loop phase = &minus;180&deg;. At this frequency, the feedback becomes positive and the system is on the edge of instability.</p>
-    </div>
-    <div class="concept-card">
-      <h4>Gain Margin (GM)</h4>
-      <p>The additional gain that can be added before instability. GM = &minus;|G(j&omega;<sub>pc</sub>)|<sub>dB</sub>. Positive GM means stable. Target: GM &gt; 6 dB.</p>
-    </div>
-    <div class="concept-card">
-      <h4>Gain Crossover Frequency (&omega;<sub>gc</sub>)</h4>
-      <p>Frequency where |G(j&omega;)| = 1 (0 dB). This is the approximate closed-loop bandwidth.</p>
-    </div>
-    <div class="concept-card">
-      <h4>Phase Margin (PM)</h4>
-      <p>PM = 180&deg; + &angle;G(j&omega;<sub>gc</sub>). How much additional phase lag before instability. Target: PM &gt; 45&deg;. PM &asymp; 45&deg; gives &zeta; &asymp; 0.45.</p>
-    </div>
-  </div>
-  <div class="callout callout-tip">
-    <strong>PM to Damping Ratio Approximation</strong>
-    For a second-order system: &zeta; &asymp; PM/100 (in degrees). So PM = 60&deg; &rarr; &zeta; &asymp; 0.6. This approximation is useful for quick design checks.
+  <h2>2. Fail-Safe Timing</h2>
+  <p>An E-stop belongs in the power path; a watchdog stops the machine if the code hangs. The timeout must be short enough that the machine stops inside its clearance.</p>
+  <div class="equation-box">
+    <div class="eq-label">Stopping distance</div>
+    <code>d_stop = v·t_detect + v²/(2a)
+t_detect ≤ (clearance − v²/2a) / v</code>
   </div>
 </div>
 
 <div class="content-section">
-  <h2>3. Experimental System Identification</h2>
-  <p>When an analytical model is unavailable, system parameters can be extracted from experimental data.</p>
-  <h3>From Step Response</h3>
+  <h2>3. Reliability and Planning</h2>
+  <p>Series systems are only as reliable as their product; parallel redundancy helps unless a common cause takes out both.</p>
   <div class="equation-box">
-    <div class="eq-label">Parameter Extraction from Step Response</div>
-    <code>First-order: &tau; = time to reach 63.2% of final value
-
-Second-order (underdamped):
-  &omega;_d = 2&pi; / T_d   (T_d = period of damped oscillation)
-  &zeta; = -ln(%OS/100) / &radic;(&pi;&sup2; + [ln(%OS/100)]&sup2;)
-  &omega;_n = &omega;_d / &radic;(1 - &zeta;&sup2;)</code>
+    <div class="eq-label">Reliability</div>
+    <code>λ = 1/MTBF ; R(t) = e^(−t/MTBF)
+Series: R = ΠRᵢ ; λ_sys = Σλᵢ
+Parallel: R = 1 − Π(1 − Rᵢ)
+Critical path = longest path ; slack = critical − path</code>
   </div>
-  <h3>From Frequency Response</h3>
-  <p>Swept-sine excitation: apply sinusoids at each frequency, measure magnitude and phase of output. Coherence function (0 to 1) indicates how well output is linearly related to input &mdash; values below 0.9 indicate nonlinearity or poor signal-to-noise. Random noise (white noise) allows simultaneous excitation of all frequencies using cross-spectral methods.</p>
 </div>
 
 <div class="problems-section">
   <h2>Practice Problems</h2>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 1 &mdash; System Identification</strong>
-      A step response experiment shows 25% overshoot and a damped oscillation period of 0.5 s. Find &zeta;, &omega;<sub>d</sub>, and &omega;<sub>n</sub>.
+      <strong>Problem 1: FMEA</strong>
+      Three failure modes: (A) S = 7, O = 3, D = 4; (B) S = 9, O = 2, D = 5; (C) S = 6, O = 4, D = 6. Compute and rank the RPNs. Which must be acted on regardless of rank?
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>&zeta; = -ln(0.25) / &radic;(&pi;&sup2; + [ln(0.25)]&sup2;) = 1.386 / &radic;(9.870 + 1.921) = 1.386 / &radic;11.791 = 1.386 / 3.434 = 0.404</p>
-      <p>&omega;_d = 2&pi; / T_d = 2&pi; / 0.5 = 12.57 rad/s</p>
-      <p>&omega;_n = &omega;_d / &radic;(1-&zeta;&sup2;) = 12.57 / &radic;(1-0.163) = 12.57 / &radic;0.837 = 12.57 / 0.915 = 13.74 rad/s</p>
-      <code class="answer">&zeta; = 0.404, &omega;_d = 12.57 rad/s, &omega;_n = 13.74 rad/s</code>
+      <p>A = 84, B = 90, C = 144</p><p>Rank: C, B, A</p><p>B has S = 9, so it is acted on regardless of its RPN</p>
+      <code class="answer">C 144, B 90, A 84; act on B (S ≥ 9) and C</code>
     </div>
   </div>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 2 &mdash; Gain Margin</strong>
-      At the phase crossover frequency, the open-loop magnitude is measured as &minus;10 dB. What is the gain margin and is the system stable?
+      <strong>Problem 2: Watchdog Timeout</strong>
+      An arm moves at 0.40 m/s and brakes at 2.0 m/s². The clearance is 70 mm. Find the braking distance, the stop distance with a 30 ms timeout, and the longest safe timeout.
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>GM = &minus;|G(j&omega;_pc)|_dB = &minus;(&minus;10 dB) = +10 dB</p>
-      <code class="answer">GM = +10 dB. Positive gain margin means stable. The loop gain could increase by 10 dB (factor of 3.16) before instability.</code>
+      <p>Braking = 0.16/4.0 = 40 mm</p><p>With 30 ms: 0.40 × 0.030 = 12 mm, total 52 mm (safe)</p><p>t ≤ (70 − 40) mm / 400 mm/s = 75 ms</p>
+      <code class="answer">40 mm; 52 mm (safe); 75 ms</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3: System Reliability</strong>
+      Three series parts with MTBF 2000 h, 4000 h and 20,000 h and a 50 h mission. Find λ_sys, MTBF and R. Then find the reliability of two R = 0.95 parts in parallel.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>λ = 0.0005 + 0.00025 + 0.00005 = 0.0008 /h</p><p>MTBF = 1250 h; R = e^(−0.04) = 0.961</p><p>Parallel: 1 − 0.05² = 0.9975</p>
+      <code class="answer">0.0008 /h; 1250 h; 0.961; 0.9975</code>
     </div>
   </div>
 </div>
 
 </div>
 <footer>
-  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
-  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+  <p>&copy; <span>Dr. Roger Tipton</span> &middot; MEGR 3171 Mechatronics 2 &middot; Spring 2027 &middot; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Practice problems here are not the graded quiz or exam questions.</p>
 </footer>
 <script>
-  document.querySelectorAll('.solution-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const body = btn.nextElementSibling;
+  document.querySelectorAll('.solution-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = btn.nextElementSibling;
       body.classList.toggle('open');
-      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+      btn.textContent = body.classList.contains('open') ? '\u25B2 Hide Solution' : '\u25BC Show Solution';
     });
   });
 </script>
 </body>
 </html>
+

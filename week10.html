@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEGR 3171 &mdash; Inertial &amp; Vision-Based Sensing</title>
+  <title>MEGR 3171 Study Guide: Week 10</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="site-brand">
-      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte &nbsp;|&nbsp; Spring 2027</span>
       <span class="course-title">Mechatronics 2</span>
     </div>
     <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
@@ -19,9 +19,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <a class="back-link" href="index.html">Back to Course Hub</a>
-    <div class="week-label">Week 10 &mdash; Module 2: Advanced Sensor Systems</div>
-    <h1>Inertial &amp; Vision-Based Sensing</h1>
-    <p class="lead">MEMS inertial sensors, IMU architecture, sensor fusion algorithms, and the fundamentals of machine vision for position measurement.</p>
+    <div class="week-label">Week 10 &middot; Module 4: Feedback Control &middot; Mon Mar 22 and Wed Mar 24</div>
+    <h1>Root Locus and Frequency Response</h1>
+    <p class="lead">See where the closed-loop poles go as gain rises, pick the gain that meets a specification, and read stability margins straight off a Bode plot.</p>
   </div>
 </section>
 <div class="content-container">
@@ -29,114 +29,102 @@
 <div class="objectives-box">
   <h2>Learning Objectives</h2>
   <ul>
-    <li>Describe the operating principle of a MEMS accelerometer and identify its key noise specifications.</li>
-    <li>Explain how a MEMS gyroscope uses the Coriolis effect to measure angular rate.</li>
-    <li>Interpret IMU specifications: bias instability, angle random walk (ARW), velocity random walk (VRW).</li>
-    <li>Implement a complementary filter to fuse accelerometer and gyroscope data for attitude estimation.</li>
-    <li>Apply pixel-to-physical mapping for camera-based position measurement.</li>
+    <li>Sketch a root locus with the five rules.</li><li>Find the gain that places poles at a desired location.</li><li>Construct and read Bode plots.</li><li>Compute gain and phase margins.</li>
   </ul>
 </div>
 
-<div class="content-section">
-  <h2>1. MEMS Accelerometer</h2>
-  <p>A MEMS accelerometer contains a proof mass suspended by springs. Applied acceleration displaces the mass, and the displacement is measured capacitively. The spring-mass system has a natural frequency; signals below this frequency are faithfully measured, while the device also measures gravity (DC component).</p>
-  <div class="equation-box">
-    <div class="eq-label">Key Accelerometer Specs</div>
-    <code>Sensitivity:       e.g., 300 mV/g or 1 LSB/mg
-Full-scale range:  &plusmn;2g, &plusmn;4g, &plusmn;8g, &plusmn;16g (selectable)
-Zero-g offset:     DC bias at zero acceleration
-Noise density:     &micro;g/&radic;Hz (lower = better)
-Cross-axis sensitivity: coupling between axes (&lt;2% typical)</code>
-  </div>
-  <p>Accelerometers measure specific force: the sum of kinetic acceleration and gravity. At rest, a flat accelerometer reads +1g on the vertical axis. To isolate kinetic acceleration, gravity must be subtracted using orientation knowledge.</p>
+<div class="callout callout-info">
+  <strong>This week in class</strong>
+  Mon Mar 22: Root locus. Wed Mar 24: Frequency response and Bode. Full schedule, readings and due dates: <a href="https://rbtipton.github.io/mechatronics2-course-guides/week10.html" target="_blank">Weekly Guide, Week 10</a>.
 </div>
 
 <div class="content-section">
-  <h2>2. MEMS Gyroscope</h2>
-  <p>A MEMS gyroscope uses the Coriolis effect: a vibrating proof mass experiences a force perpendicular to both its vibration direction and the rotation axis. This Coriolis force is proportional to angular rate and is measured capacitively.</p>
-  <div class="concept-grid">
-    <div class="concept-card"><h4>Angular Rate Output</h4><p>Output in &deg;/s (or rad/s). Integrate once to get angle. Integration accumulates bias error over time (gyroscope drift).</p></div>
-    <div class="concept-card"><h4>Bias Instability</h4><p>The floor of the bias error. Cannot be calibrated out over long periods. Expressed in &deg;/hr. Key long-term accuracy spec.</p></div>
-    <div class="concept-card"><h4>Angle Random Walk</h4><p>Noise-induced angular error that grows as &radic;time. Expressed in &deg;/&radic;hr. Dominates short-term accuracy.</p></div>
-    <div class="concept-card"><h4>Scale Factor Error</h4><p>Gain error in the rate-to-output relationship. Creates proportional error at high rotation rates. Calibrated at factory.</p></div>
+  <h2>1. Root Locus</h2>
+  <p>The closed-loop poles are the roots of 1 + KG₀(s) = 0. As K rises they leave the open-loop poles and head to the zeros or to infinity along asymptotes.</p>
+  <div class="equation-box">
+    <div class="eq-label">Rules and design</div>
+    <code>1: branches = n ; 2: start at poles, end at zeros or ∞
+3: real axis left of an odd number of poles + zeros
+4: θ = (2k + 1)180°/(n − m) ; σa = (Σp − Σz)/(n − m)
+5: breakaway where dK/ds = 0
+jω crossing: put s = jω in the characteristic equation
+K = Π|s_d − p| / Π|s_d − z| ; ζ = cos β</code>
   </div>
 </div>
 
 <div class="content-section">
-  <h2>3. Sensor Fusion: Complementary Filter</h2>
-  <p>Accelerometers give absolute orientation (gravity reference) but are noisy and measure all accelerations. Gyroscopes give smooth, fast rate measurements but drift over time. A complementary filter combines the best of both:</p>
+  <h2>2. Bode Plots</h2>
+  <p>Replace s with jω. Each real pole adds −20 dB/decade and −90° of phase; a pole pair adds −40 dB/decade with a resonant peak if lightly damped.</p>
   <div class="equation-box">
-    <div class="eq-label">Complementary Filter (Pitch Angle)</div>
-    <code>&theta;[k] = &alpha; &middot; (&theta;[k-1] + &omega;_gyro &middot; dt) + (1 &minus; &alpha;) &middot; &theta;_accel
-
-where:
-  &alpha; = high-pass weight (typically 0.95 to 0.99)
-  &omega;_gyro = gyroscope angular rate (rad/s)
-  dt = sample period
-  &theta;_accel = arctan(a_y / a_z)  (from accelerometer)
-  &alpha; acts as HPF on gyro; (1-&alpha;) acts as LPF on accelerometer</code>
-  </div>
-  <div class="callout callout-tip">
-    <strong>Choosing Alpha (&alpha;)</strong>
-    High &alpha; (e.g., 0.99) trusts the gyroscope more &mdash; smooth but slow to correct drift. Low &alpha; (e.g., 0.90) trusts the accelerometer more &mdash; faster correction but more sensitive to vibration. The complementary filter time constant: &tau; = &alpha;&middot;dt / (1-&alpha;).
+    <div class="eq-label">First order</div>
+    <code>|G| = K/√(1 + (ωτ)²) ; ∠G = −arctan(ωτ)
+at ωc = 1/τ: −3 dB and −45°
+dB = 20 log₁₀|G| ; 20 dB = 10, 6 dB ≈ 2, −3 dB = 0.707</code>
   </div>
 </div>
 
 <div class="content-section">
-  <h2>4. Camera Fundamentals for Machine Vision</h2>
-  <p>For position measurement using a camera, the pixel-to-physical mapping converts pixel coordinates to real-world coordinates:</p>
+  <h2>3. Stability Margins</h2>
+  <p>Read margins from the open-loop Bode plot.</p>
   <div class="equation-box">
-    <div class="eq-label">Pixel-to-Physical Mapping</div>
-    <code>Physical size per pixel = (physical field of view width) / (image width in pixels)
-
-Example: 200 mm FOV, 1920 pixel width:
-  Scale = 200 / 1920 = 0.1042 mm/pixel
-
-Object position = (pixel_x - image_center_x) &times; scale</code>
+    <div class="eq-label">Margins</div>
+    <code>GM = −|G| (dB) where ∠G = −180°
+PM = 180° + ∠G where |G| = 0 dB
+ζ ≈ PM/100 (rough)</code>
   </div>
-  <p>Calibration using a known reference target (checkerboard) is required to determine pixel scale, lens distortion coefficients, and camera-to-world transformation. Without calibration, position errors from lens distortion can be several percent of the field of view.</p>
 </div>
 
 <div class="problems-section">
   <h2>Practice Problems</h2>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 1 &mdash; Complementary Filter</strong>
-      At time k-1, the estimated pitch angle is 10.0&deg;. The gyroscope reads &omega; = 5.0 &deg;/s, dt = 0.01 s, and the accelerometer gives &theta;_accel = 10.6&deg;. Using &alpha; = 0.98, compute the new estimated pitch angle at time k.
+      <strong>Problem 1: Root Locus Design</strong>
+      G₀(s) = 1/[s(s + 12)]. Find the asymptotes, the breakaway point and gain, and the K that gives ζ = 0.5.
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>Gyro integrated: &theta;_prev + &omega;&middot;dt = 10.0 + 5.0&times;0.01 = 10.0 + 0.05 = 10.05&deg;</p>
-      <p>&theta;[k] = 0.98 &times; 10.05 + 0.02 &times; 10.6 = 9.849 + 0.212 = 10.061&deg;</p>
-      <code class="answer">&theta;[k] &asymp; 10.06&deg;</code>
+      <p>Two asymptotes at ±90° from σa = −6</p><p>Breakaway at s = −6 with K = 6 × 6 = 36</p><p>Above K = 36 the poles lie on σ = −6; ζ = 0.5 means ωn = 12, s = −6 ± j10.39</p><p>K = |s||s + 12| = 12 × 12 = 144 (check: s² + 12s + 144 gives ζ = 0.5)</p>
+      <code class="answer">σa = −6; breakaway −6 at K = 36; K = 144</code>
     </div>
   </div>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 2 &mdash; MEMS Noise</strong>
-      A gyroscope has an angle random walk (ARW) of 0.1 &deg;/&radic;hr. After 30 minutes of integration with no corrections, what is the expected 1-sigma attitude error?
+      <strong>Problem 2: Bode Values</strong>
+      G(s) = 50/(5s + 1). Find the DC gain in dB, ωc, |G| at ωc, |G| at 2 rad/s, and the phase at 2 rad/s.
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>ARW = 0.1 &deg;/&radic;hr. Time = 0.5 hr. Error = ARW &times; &radic;t = 0.1 &times; &radic;0.5 = 0.1 &times; 0.707 = 0.0707&deg;</p>
-      <code class="answer">1-sigma error &asymp; 0.071&deg; (after 30 min with no corrections)</code>
+      <p>20 log 50 = 34.0 dB; ωc = 1/5 = 0.2 rad/s</p><p>At ωc: 34.0 − 3.0 = 31.0 dB</p><p>At 2 rad/s: 50/√101 = 4.98, so 13.9 dB</p><p>Phase = −arctan(10) = −84.3°</p>
+      <code class="answer">34.0 dB; 0.2 rad/s; 31.0 dB; 13.9 dB; −84.3°</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3: Ultimate Gain and Margin</strong>
+      G(s) = K/[s(s + 3)(s + 6)]. Find Ku and the crossing frequency, and the gain margin when K = 54.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>Characteristic: s³ + 9s² + 18s + K = 0</p><p>Put s = jω: ω² = 18, so ω = 4.24 rad/s; Ku = 9 × 18 = 162</p><p>GM = 162/54 = 3.0, or 9.54 dB</p>
+      <code class="answer">Ku = 162 at 4.24 rad/s; GM = 3.0 (9.54 dB)</code>
     </div>
   </div>
 </div>
 
 </div>
 <footer>
-  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
-  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+  <p>&copy; <span>Dr. Roger Tipton</span> &middot; MEGR 3171 Mechatronics 2 &middot; Spring 2027 &middot; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Practice problems here are not the graded quiz or exam questions.</p>
 </footer>
 <script>
-  document.querySelectorAll('.solution-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const body = btn.nextElementSibling;
+  document.querySelectorAll('.solution-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = btn.nextElementSibling;
       body.classList.toggle('open');
-      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+      btn.textContent = body.classList.contains('open') ? '\u25B2 Hide Solution' : '\u25BC Show Solution';
     });
   });
 </script>
 </body>
 </html>
+

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEGR 3171 &mdash; Pressure Measurement</title>
+  <title>MEGR 3171 Study Guide: Week 8</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <header>
   <div class="header-inner">
     <div class="site-brand">
-      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte &nbsp;|&nbsp; Spring 2027</span>
       <span class="course-title">Mechatronics 2</span>
     </div>
     <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
@@ -19,9 +19,9 @@
 <section class="page-hero">
   <div class="page-hero-inner">
     <a class="back-link" href="index.html">Back to Course Hub</a>
-    <div class="week-label">Week 8 &mdash; Module 2: Advanced Sensor Systems</div>
-    <h1>Pressure Measurement</h1>
-    <p class="lead">Technologies and signal chains for measuring absolute, gauge, and differential pressure in static and dynamic applications.</p>
+    <div class="week-label">Week 8 &middot; Module 4: Feedback Control &middot; Mon Mar 1 and Wed Mar 3</div>
+    <h1>DFM/DFA, Feedback Fundamentals and Proportional Control</h1>
+    <p class="lead">Design parts you can actually make and assemble, then close your first feedback loop and see what proportional control can and cannot do.</p>
   </div>
 </section>
 <div class="content-container">
@@ -29,54 +29,38 @@
 <div class="objectives-box">
   <h2>Learning Objectives</h2>
   <ul>
-    <li>Distinguish absolute, gauge, and differential pressure and select the appropriate measurement type.</li>
-    <li>Describe the operating principle of piezoresistive, piezoelectric, and capacitive pressure transducers.</li>
-    <li>Specify a pressure transducer given range, accuracy, and frequency response requirements.</li>
-    <li>Explain static vs. dynamic pressure measurement and the role of acoustic resonance in tubing.</li>
-    <li>Identify sources of error in pressure measurement: thermal effects, zero drift, and mounting orientation.</li>
+    <li>Compute break-even quantity and unit cost.</li><li>Check fits with worst-case and RSS stack-up; compensate for kerf.</li><li>Derive closed-loop transfer functions under P control.</li><li>Find system type, error constants and steady-state error.</li>
   </ul>
 </div>
 
-<div class="content-section">
-  <h2>1. Pressure Measurement Types</h2>
-  <div class="concept-grid">
-    <div class="concept-card"><h4>Absolute Pressure</h4><p>Measured relative to a perfect vacuum (0 Pa). Used for atmospheric science, altitude, and thermodynamic calculations. Reference: sealed vacuum cavity.</p></div>
-    <div class="concept-card"><h4>Gauge Pressure</h4><p>Measured relative to local atmospheric pressure. Used for process control, tire pressure, hydraulics. Reference: atmospheric vent port.</p></div>
-    <div class="concept-card"><h4>Differential Pressure</h4><p>Difference between two process pressures. Used for flow measurement (orifice, Pitot), filter monitoring, and level measurement.</p></div>
-    <div class="concept-card"><h4>Sealed (vacuum) Reference</h4><p>Absolute sensor with a sealed reference cavity. Eliminates atmospheric variation but must be calibrated at reference condition.</p></div>
-  </div>
+<div class="callout callout-info">
+  <strong>This week in class</strong>
+  Mon Mar 1: DFM/DFA and rapid prototyping. Wed Mar 3: Feedback fundamentals; P control. Full schedule, readings and due dates: <a href="https://rbtipton.github.io/mechatronics2-course-guides/week8.html" target="_blank">Weekly Guide, Week 8</a>.
 </div>
 
 <div class="content-section">
-  <h2>2. Transducer Technologies</h2>
-  <h3>Piezoresistive (Silicon Bridge)</h3>
-  <p>The most common technology for low-to-medium pressure ranges (0 to ~1000 bar). Diffused silicon strain gauges on a thin silicon diaphragm form a Wheatstone bridge. Applied pressure deflects the diaphragm, changing gauge resistances and producing a differential output voltage. Excellent linearity, fast response, and low cost. Temperature-sensitive &mdash; requires compensation.</p>
+  <h2>1. DFM and DFA</h2>
+  <p>Partition functions among mechanical, electrical and software domains. Design for the process (3D print anisotropy and overhangs, laser kerf), minimize part count, and check fits before you cut.</p>
   <div class="equation-box">
-    <div class="eq-label">Piezoresistive Bridge Output</div>
-    <code>V_out = V_ex &middot; S &middot; P
-
-where S = sensitivity (mV/V per full-scale pressure)
-Typical: 1 to 10 mV/V FSO (full-scale output)</code>
+    <div class="eq-label">Cost and fit</div>
+    <code>Total cost = F + V·Q ; unit cost = F/Q + V
+Break-even: F_A + V_A·Q = F_B + V_B·Q
+Worst case: c_min = G_min − H_max
+RSS: c_min ≈ c_nom − √(Σtᵢ²)
+Kerf k: holes grow by k; tabs shrink by k</code>
   </div>
-
-  <h3>Piezoelectric (Charge Output)</h3>
-  <p>Piezoelectric crystals (quartz, PZT) generate a charge proportional to applied pressure. High frequency response (&gt;100 kHz) makes them ideal for dynamic measurements: shock waves, combustion, ballistics. Cannot measure DC (static) pressure &mdash; charge leaks away. Requires charge amplifier (electrometer) with very high input impedance.</p>
-
-  <h3>Capacitive</h3>
-  <p>A flexible diaphragm forms one plate of a capacitor. Deflection changes the capacitance, which is converted to voltage by an oscillator circuit. Very low temperature coefficient. Excellent for low-pressure and vacuum applications.</p>
 </div>
 
 <div class="content-section">
-  <h2>3. Dynamic Pressure Measurement</h2>
-  <p>Pressure transducers connected by tubing to the measurement point introduce a dynamic error: the tubing and cavity form a Helmholtz resonator with a resonance frequency that can distort the measured signal. For accurate dynamic measurement:</p>
-  <ul>
-    <li>Minimize tubing length and diameter</li>
-    <li>Mount the transducer flush with the pressure tap (no tubing)</li>
-    <li>Use a sensor with natural frequency well above the highest signal frequency</li>
-  </ul>
-  <div class="callout callout-info">
-    <strong>Proof Pressure vs. Burst Pressure</strong>
-    Proof pressure is the maximum overpressure the transducer can withstand without permanent damage or output shift. Burst pressure is the absolute maximum before physical rupture. Always select a transducer with a full-scale range at least 2&times; the maximum expected pressure.
+  <h2>2. Feedback and P Control</h2>
+  <p>Feedback reduces sensitivity to the plant and disturbances and moves the poles, but P control alone leaves an offset in a Type 0 loop.</p>
+  <div class="equation-box">
+    <div class="eq-label">Closed loop and error</div>
+    <code>T = G / (1 + GH) ; unity: T = G/(1 + G)
+K/(s + a) under unity feedback: pole at −(a + K)
+Type N = open-loop poles at s = 0
+Kp = lim G ; Kv = lim sG ; Ka = lim s²G
+Step: A/(1 + Kp) ; ramp: A/Kv ; parabola: A/Ka</code>
   </div>
 </div>
 
@@ -84,42 +68,53 @@ Typical: 1 to 10 mV/V FSO (full-scale output)</code>
   <h2>Practice Problems</h2>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 1 &mdash; Transducer Output</strong>
-      A piezoresistive pressure transducer has a sensitivity of 2 mV/V and a full-scale range of 0 to 200 kPa. It is excited with 10 V. What is the output voltage at 75 kPa?
+      <strong>Problem 1: Break-Even</strong>
+      Option A: no setup, $18 per part. Option B: $240 setup, $6 per part. Find Q* and the unit cost of each at Q = 10 and Q = 100.
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>Output at FSO = V_ex &times; S = 10 &times; 2 mV/V = 20 mV (at 200 kPa)</p>
-      <p>Output at 75 kPa = 20 mV &times; (75/200) = 20 &times; 0.375 = 7.5 mV</p>
-      <code class="answer">V_out = 7.5 mV at 75 kPa</code>
+      <p>Q* = 240 / (18 − 6) = 20 parts</p><p>Q = 10: A $18.00, B $240/10 + $6 = $30.00</p><p>Q = 100: A $18.00, B $2.40 + $6 = $8.40</p>
+      <code class="answer">Q* = 20; A wins below 20 parts, B above</code>
     </div>
   </div>
   <div class="problem-item">
     <div class="prob-q">
-      <strong>Problem 2 &mdash; Transducer Selection</strong>
-      You need to measure combustion pressure in an engine cylinder, which peaks at 8 MPa and oscillates at 800 Hz. Should you use a piezoresistive or piezoelectric sensor? Justify your answer.
+      <strong>Problem 2: P Control of a First Order Plant</strong>
+      Unity feedback with G(s) = 12/(s + 4). Find T(s), T(0), Kp, the unit-step error, and how far the pole moves.
     </div>
     <button class="solution-toggle">&#9660; Show Solution</button>
     <div class="solution-body">
-      <p>Combustion pressure is a dynamic, rapidly changing signal (not static). Piezoelectric sensors are designed for dynamic measurement with high frequency response (easily handles 800 Hz). They tolerate the high temperature environment of a cylinder better. The lack of DC response is acceptable since mean pressure is not the engineering interest in combustion analysis (only the dynamic variation matters).</p>
-      <code class="answer">Piezoelectric transducer. Dynamic application, high frequency, high temperature &mdash; piezoresistive sensors drift with temperature and have lower frequency limits.</code>
+      <p>T = 12/(s + 16); T(0) = 12/16 = 0.75</p><p>Kp = G(0) = 3; e_ss = 1/(1 + 3) = 0.25</p><p>Pole moves from −4 to −16: four times faster</p>
+      <code class="answer">T(0) = 0.75; e_ss = 0.25; pole −4 → −16</code>
+    </div>
+  </div>
+  <div class="problem-item">
+    <div class="prob-q">
+      <strong>Problem 3: Ramp Error</strong>
+      G(s) = 20/[s(s + 5)]. Find the type, step error, Kv and unit-ramp error.
+    </div>
+    <button class="solution-toggle">&#9660; Show Solution</button>
+    <div class="solution-body">
+      <p>One pole at the origin: Type 1, step error 0</p><p>Kv = lim sG = 20/5 = 4</p><p>Ramp error = 1/Kv = 0.25</p>
+      <code class="answer">Type 1; 0; Kv = 4; 0.25</code>
     </div>
   </div>
 </div>
 
 </div>
 <footer>
-  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
-  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+  <p>&copy; <span>Dr. Roger Tipton</span> &middot; MEGR 3171 Mechatronics 2 &middot; Spring 2027 &middot; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Practice problems here are not the graded quiz or exam questions.</p>
 </footer>
 <script>
-  document.querySelectorAll('.solution-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const body = btn.nextElementSibling;
+  document.querySelectorAll('.solution-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = btn.nextElementSibling;
       body.classList.toggle('open');
-      btn.textContent = body.classList.contains('open') ? '&#9650; Hide Solution' : '&#9660; Show Solution';
+      btn.textContent = body.classList.contains('open') ? '\u25B2 Hide Solution' : '\u25BC Show Solution';
     });
   });
 </script>
 </body>
 </html>
+

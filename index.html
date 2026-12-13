@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MEGR 3171 — Mechatronics 2</title>
+  <title>MEGR 3171 Mechatronics 2 Study Guide: Spring 2027</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <div class="site-brand">
-      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte</span>
+      <span class="course-code">MEGR 3171 &nbsp;|&nbsp; UNC Charlotte &nbsp;|&nbsp; Spring 2027</span>
       <span class="course-title">Mechatronics 2</span>
     </div>
     <div class="header-meta">Dr. Roger Tipton<br>Mechanical Engineering &amp; Engineering Science</div>
@@ -19,177 +18,185 @@
 </header>
 
 <section class="hero">
-  <h1>Mechatronics 2<br>Course Learning Hub</h1>
-  <p class="subtitle">Measurements, Dynamic Systems, and Feedback Control — Junior-Level Mechanical Engineering</p>
+  <h1>Mechatronics 2<br>Study Guide</h1>
+  <p class="subtitle">Measurements, Dynamic Systems, and Feedback Control: key equations and practice problems with worked solutions for every week of Spring 2027.</p>
   <div class="badge-row">
     <span class="badge">MEGR 3171</span>
-    <span class="badge">UNC Charlotte</span>
+    <span class="badge">Spring 2027</span>
     <span class="badge">Dr. Roger Tipton</span>
     <span class="badge">15 Weeks</span>
-    <span class="badge">5 Modules</span>
+    <span class="badge"><a href="https://rbtipton.github.io/mechatronics2-course-guides/" style="color:inherit">Weekly Guides &#8599;</a></span>
+    <span class="badge"><a href="https://performancematerialslab.com/mechatronics-2/" style="color:inherit">Course Page &#8599;</a></span>
   </div>
 </section>
 
 <main>
 
-  <!-- MODULE 1 -->
   <div class="module-section">
-    <h2 class="section-heading">Module 1 &mdash; Precision Measurement &amp; Signal Science</h2>
-    <p class="section-desc">Weeks 1&ndash;6 &nbsp;&middot;&nbsp; Measurement performance, statistics, uncertainty, signal conditioning, filters, DAQ, and frequency-domain analysis.</p>
+    <h2 class="section-heading">Module 1: Measurement and Uncertainty</h2>
+    <p class="section-desc">Weeks 1 to 3 &nbsp;&middot;&nbsp; Performance, statistics, calibration, uncertainty budgets, the design process, signal conditioning and data acquisition.</p>
     <div class="week-grid">
       <a class="week-card" href="week1.html">
-        <span class="wk-num">Week 1</span>
-        <h3>Measurement System Performance</h3>
-        <p>Accuracy, precision, resolution, sensitivity, linearity, hysteresis, deadband, and instrument selection criteria.</p>
+        <span class="wk-num">Week 1 &middot; Mon Jan 11</span>
+        <h3>Measurement System Performance and Calibration</h3>
+        <p>Course introduction, the mechatronic signal chain, accuracy and precision, error types, sensitivity, linearity, hysteresis and static calibration.</p>
         <span class="go-arrow">Study Week 1 &rarr;</span>
       </a>
       <a class="week-card" href="week2.html">
-        <span class="wk-num">Week 2</span>
-        <h3>Statistical Analysis &amp; Error Characterization</h3>
-        <p>Systematic vs. random error, descriptive statistics, normal distribution, confidence intervals, and t-tests.</p>
+        <span class="wk-num">Week 2 &middot; Mon Jan 18</span>
+        <h3>Statistics, Curve Fitting and the Uncertainty Budget</h3>
+        <p>Sample statistics, the normal distribution, t-based 95% confidence intervals, least squares, R² and residuals, and Kline-McClintock uncertainty budgets.</p>
         <span class="go-arrow">Study Week 2 &rarr;</span>
       </a>
       <a class="week-card" href="week3.html">
-        <span class="wk-num">Week 3</span>
-        <h3>Uncertainty Analysis &amp; Calibration</h3>
-        <p>Kline-McClintock method, single vs. multiple-sample uncertainty, calibration standards, and reporting results.</p>
+        <span class="wk-num">Week 3 &middot; Mon Jan 25</span>
+        <h3>Design Process, Signal Conditioning and Data Acquisition</h3>
+        <p>The V-model, SMART requirements and flow-down, instrumentation amplifiers, CMRR, active filters, Nyquist and anti-aliasing, SAR ADCs and PWM output.</p>
         <span class="go-arrow">Study Week 3 &rarr;</span>
       </a>
+    </div>
+  </div>
+
+  <div class="module-section">
+    <h2 class="section-heading">Module 2: Sensors and Communication</h2>
+    <p class="section-desc">Weeks 4 to 5 &nbsp;&middot;&nbsp; Position and motion, temperature, pressure and flow, ultrasonic, radar, lidar and vision, and wired buses with signal integrity.</p>
+    <div class="week-grid">
       <a class="week-card" href="week4.html">
-        <span class="wk-num">Week 4</span>
-        <h3>Advanced Signal Conditioning</h3>
-        <p>Instrumentation amplifiers, CMRR, Wheatstone bridge configurations, bridge excitation, and lead-wire compensation.</p>
+        <span class="wk-num">Week 4 &middot; Mon Feb 1</span>
+        <h3>Position, Motion, Temperature, Pressure and Flow Sensors</h3>
+        <p>Potentiometers, encoders, resolvers, LVDTs, MEMS accelerometers and gyros, complementary filters, thermocouples, RTDs, thermistors, pressure and flow meters.</p>
         <span class="go-arrow">Study Week 4 &rarr;</span>
       </a>
       <a class="week-card" href="week5.html">
-        <span class="wk-num">Week 5</span>
-        <h3>Active Filters &amp; Data Acquisition</h3>
-        <p>Butterworth and Chebyshev filters, anti-aliasing, DAQ architecture, sampling theorem, and quantization error.</p>
+        <span class="wk-num">Week 5 &middot; Mon Feb 8</span>
+        <h3>Ranging, Vision and Wired Communication</h3>
+        <p>Ultrasonic, lidar and radar ranging, machine vision, UART, I2C and SPI timing, ground loops, CMRR, shielding, twisted pair and coax.</p>
         <span class="go-arrow">Study Week 5 &rarr;</span>
-      </a>
-      <a class="week-card" href="week6.html">
-        <span class="wk-num">Week 6</span>
-        <h3>Frequency Domain Analysis &amp; Curve Fitting</h3>
-        <p>Fourier series, DFT, FFT, power spectral density, windowing, and linear/nonlinear least-squares fitting.</p>
-        <span class="go-arrow">Study Week 6 &rarr;</span>
       </a>
     </div>
   </div>
 
-  <!-- MODULE 2 -->
   <div class="module-section">
-    <h2 class="section-heading">Module 2 &mdash; Advanced Sensor Systems</h2>
-    <p class="section-desc">Weeks 7&ndash;10 &nbsp;&middot;&nbsp; Strain, force, temperature, pressure, flow, displacement, inertial sensing, and machine vision.</p>
+    <h2 class="section-heading">Module 3: Dynamic Modeling</h2>
+    <p class="section-desc">Weeks 6 to 7 &nbsp;&middot;&nbsp; Midterm 1, then mechanical and electrical models, first and second order response, Laplace transforms, transfer functions and Simulink.</p>
     <div class="week-grid">
+      <a class="week-card" href="week6.html">
+        <span class="wk-num">Week 6 &middot; Mon Feb 15</span>
+        <h3>Midterm 1 and Modeling Mechanical and Electrical Systems</h3>
+        <p>Midterm 1 on Weeks 1 to 5, then the modeling procedure for mass-spring-damper, rotational and RLC systems and their natural frequency and damping.</p>
+        <span class="go-arrow">Study Week 6 &rarr;</span>
+      </a>
       <a class="week-card" href="week7.html">
-        <span class="wk-num">Week 7</span>
-        <h3>Strain, Force &amp; Temperature Sensing</h3>
-        <p>Gauge factor, rosette configurations, load cells, thermocouples, RTDs, thermistors, and radiation pyrometers.</p>
+        <span class="wk-num">Week 7 &middot; Mon Feb 22</span>
+        <h3>First and Second Order Response, Transfer Functions and Simulink</h3>
+        <p>Time constant, damping ratio and natural frequency, step specifications, Laplace transforms, poles, block diagrams and Simulink models.</p>
         <span class="go-arrow">Study Week 7 &rarr;</span>
       </a>
+    </div>
+  </div>
+
+  <div class="module-section">
+    <h2 class="section-heading">Module 4: Feedback Control</h2>
+    <p class="section-desc">Weeks 8 to 11 &nbsp;&middot;&nbsp; DFM/DFA, feedback and P control, PID design and tuning, root locus, Bode, state space, and Midterm 2.</p>
+    <div class="week-grid">
       <a class="week-card" href="week8.html">
-        <span class="wk-num">Week 8</span>
-        <h3>Pressure Measurement</h3>
-        <p>Piezoresistive and piezoelectric transducers, absolute/gauge/differential pressure, manometers, and diaphragm sensors.</p>
+        <span class="wk-num">Week 8 &middot; Mon Mar 1</span>
+        <h3>DFM/DFA, Feedback Fundamentals and Proportional Control</h3>
+        <p>Design for manufacture and assembly, kerf, tolerance stack-up, break-even cost, closed-loop transfer functions, P control, system type and steady-state error.</p>
         <span class="go-arrow">Study Week 8 &rarr;</span>
       </a>
       <a class="week-card" href="week9.html">
-        <span class="wk-num">Week 9</span>
-        <h3>Flow &amp; Displacement Measurement</h3>
-        <p>Pitot tubes, differential pressure meters, flow meter types, encoders, resolvers, LVDTs, and proximity sensors.</p>
+        <span class="wk-num">Week 9 &middot; Mon Mar 15</span>
+        <h3>PID Control: Action, Tuning and Arduino Implementation</h3>
+        <p>Integral and derivative action, PID forms, FOPDT identification, Ziegler-Nichols and Lambda tuning, discrete PID, derivative filtering, saturation and anti-windup.</p>
         <span class="go-arrow">Study Week 9 &rarr;</span>
       </a>
       <a class="week-card" href="week10.html">
-        <span class="wk-num">Week 10</span>
-        <h3>Inertial &amp; Vision-Based Sensing</h3>
-        <p>MEMS accelerometers and gyroscopes, IMU architecture, sensor fusion, camera fundamentals, and blob detection.</p>
+        <span class="wk-num">Week 10 &middot; Mon Mar 22</span>
+        <h3>Root Locus and Frequency Response</h3>
+        <p>Characteristic equation, angle and magnitude conditions, five construction rules, ultimate gain, gain selection, Bode plots, system identification and stability margins.</p>
         <span class="go-arrow">Study Week 10 &rarr;</span>
+      </a>
+      <a class="week-card" href="week11.html">
+        <span class="wk-num">Week 11 &middot; Mon Mar 29</span>
+        <h3>State Space and Midterm 2</h3>
+        <p>State variables, the state and output equations, eigenvalues as poles, state feedback pole placement, Euler simulation on a microcontroller, and Midterm 2.</p>
+        <span class="go-arrow">Study Week 11 &rarr;</span>
       </a>
     </div>
   </div>
 
-  <!-- MODULE 3 -->
   <div class="module-section">
-    <h2 class="section-heading">Module 3 &mdash; Dynamic System Modeling &amp; Analysis</h2>
-    <p class="section-desc">Weeks 11&ndash;13 &nbsp;&middot;&nbsp; Differential equation models, Laplace transforms, transfer functions, step response, stability, and Bode plots.</p>
+    <h2 class="section-heading">Module 5: Digital Control and Integration</h2>
+    <p class="section-desc">Weeks 12 to 13 &nbsp;&middot;&nbsp; Sampling and discretization, system integration and troubleshooting, safety and FMEA, reliability and project management.</p>
     <div class="week-grid">
-      <a class="week-card" href="week11.html">
-        <span class="wk-num">Week 11</span>
-        <h3>Mathematical Modeling &amp; Laplace Transforms</h3>
-        <p>Newton-Euler mechanics, thermal/fluid analogies, Laplace properties, transfer functions, and block diagram algebra.</p>
-        <span class="go-arrow">Study Week 11 &rarr;</span>
-      </a>
       <a class="week-card" href="week12.html">
-        <span class="wk-num">Week 12</span>
-        <h3>First- &amp; Second-Order System Response</h3>
-        <p>Time constant, damping ratio, natural frequency, settling time, overshoot, poles/zeros, and Routh-Hurwitz stability.</p>
+        <span class="wk-num">Week 12 &middot; Mon Apr 5</span>
+        <h3>Digital Control and System Integration</h3>
+        <p>Sampling, zero-order hold phase loss, discretization, the z-plane, velocity-form PID, sample-time rules, power and grounding, scheduling, interrupts, memory and troubleshooting.</p>
         <span class="go-arrow">Study Week 12 &rarr;</span>
       </a>
       <a class="week-card" href="week13.html">
-        <span class="wk-num">Week 13</span>
-        <h3>Frequency Response &amp; System Identification</h3>
-        <p>Bode plots, gain and phase margins, resonance, and extracting system parameters from experimental data.</p>
+        <span class="wk-num">Week 13 &middot; Mon Apr 12</span>
+        <h3>Safety, Risk Assessment, FMEA and Reliability</h3>
+        <p>ISO 12100 risk loop, risk matrix, hierarchy of controls, E-stop and watchdog timing, FMEA and RPN, fault trees, series and parallel reliability, MTBF and the critical path.</p>
         <span class="go-arrow">Study Week 13 &rarr;</span>
       </a>
     </div>
   </div>
 
-  <!-- MODULE 4 + 5 -->
   <div class="module-section">
-    <h2 class="section-heading">Modules 4 &amp; 5 &mdash; Feedback Control &amp; System Integration</h2>
-    <p class="section-desc">Weeks 14&ndash;15 &nbsp;&middot;&nbsp; PID control theory, digital implementation, embedded systems, and complete mechatronic system design.</p>
+    <h2 class="section-heading">Project: Project Presentations and Final Review</h2>
+    <p class="section-desc">Weeks 14 to 15 &nbsp;&middot;&nbsp; Team presentations and live demonstrations, peer evaluation, and the final review.</p>
     <div class="week-grid">
       <a class="week-card" href="week14.html">
-        <span class="wk-num">Week 14</span>
-        <h3>PID Control Theory</h3>
-        <p>Open vs. closed-loop, PID actions, Ziegler-Nichols tuning, ITAE criterion, anti-windup, and derivative filtering.</p>
+        <span class="wk-num">Week 14 &middot; Mon Apr 19</span>
+        <h3>Project Presentations and Demonstrations, Sessions 1 and 2</h3>
+        <p>Milestone 4 due, then team presentations and live demonstrations: safety gate, step test against prediction, grader disturbance, and live requirement checks.</p>
         <span class="go-arrow">Study Week 14 &rarr;</span>
       </a>
       <a class="week-card" href="week15.html">
-        <span class="wk-num">Week 15</span>
-        <h3>Digital Control &amp; System Integration</h3>
-        <p>Controller discretization, interrupt-driven loops, finite state machines, advanced protocols, and sensor fusion.</p>
+        <span class="wk-num">Week 15 &middot; Mon Apr 26</span>
+        <h3>Presentations Session 3, Final Review and Peer Evaluation</h3>
+        <p>The last presentation session, the final review of all five blocks with practice problems, building your formula card, and the peer evaluation.</p>
         <span class="go-arrow">Study Week 15 &rarr;</span>
       </a>
     </div>
   </div>
 
-  <!-- EXAM STUDY GUIDES -->
   <div class="module-section">
     <h2 class="section-heading">Exam Study Guides</h2>
-    <p class="section-desc">Practice problems, conceptual reviews, and worked solutions for each examination.</p>
+    <p class="section-desc">All exams are taken on Canvas and graded automatically. One hand-written formula card (8.5 &times; 11 in, both sides) and a scientific calculator are allowed.</p>
     <div class="exam-grid">
       <a class="exam-card" href="exam1.html">
-        <span class="exam-tag">Midterm 1 &mdash; Week 8</span>
+        <span class="exam-tag">Midterm 1: Mon Feb 15 (Week 6)</span>
         <h3>Midterm 1 Study Guide</h3>
-        <p>Covers Modules 1&ndash;2 (Weeks 1&ndash;7): measurement science, statistics, uncertainty, signal conditioning, filters, DAQ, sensors.</p>
+        <p>Weeks 1 to 5: measurement performance and calibration, statistics and uncertainty, the design process, signal conditioning and sampling, sensors, ranging and vision, and wired communication.</p>
       </a>
       <a class="exam-card" href="exam2.html">
-        <span class="exam-tag">Midterm 2 &mdash; Week 14</span>
+        <span class="exam-tag">Midterm 2: Wed Mar 31 (Week 11)</span>
         <h3>Midterm 2 Study Guide</h3>
-        <p>Covers Module 3 (Weeks 11&ndash;13): mathematical modeling, Laplace transforms, step response, stability, and Bode plots.</p>
+        <p>Modeling, first and second order response, transfer functions, feedback and P control, PID design and tuning, root locus and Bode. State space is not on Midterm 2.</p>
       </a>
       <a class="exam-card" href="finalexam.html">
-        <span class="exam-tag">Final Exam &mdash; Finals Week</span>
+        <span class="exam-tag">Final Exam: Week 16, university exam schedule (Apr 30 to May 6)</span>
         <h3>Final Exam Study Guide</h3>
-        <p>Comprehensive review of all modules with emphasis on PID control, digital implementation, and system integration.</p>
+        <p>Cumulative, weighted toward state space, digital control, integration, safety and reliability (Weeks 11 to 13 carry about 21 of the 50 questions).</p>
       </a>
     </div>
   </div>
 
 </main>
-
 <footer>
-  <p>&copy; <span>Dr. Roger Tipton</span> &mdash; MEGR 3171 Mechatronics 2 &mdash; UNC Charlotte</p>
-  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Designed for a World-Class Learning Experience</p>
+  <p>&copy; <span>Dr. Roger Tipton</span> &middot; MEGR 3171 Mechatronics 2 &middot; Spring 2027 &middot; UNC Charlotte</p>
+  <p>Department of Mechanical Engineering and Engineering Science &nbsp;&middot;&nbsp; Practice problems here are not the graded quiz or exam questions.</p>
 </footer>
-
 <script>
-  document.querySelectorAll('.solution-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const body = btn.nextElementSibling;
+  document.querySelectorAll('.solution-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var body = btn.nextElementSibling;
       body.classList.toggle('open');
-      btn.textContent = body.classList.contains('open') ? '▲ Hide Solution' : '▼ Show Solution';
+      btn.textContent = body.classList.contains('open') ? '\u25B2 Hide Solution' : '\u25BC Show Solution';
     });
   });
 </script>
